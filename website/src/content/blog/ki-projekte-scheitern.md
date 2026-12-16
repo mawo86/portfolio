@@ -9,7 +9,7 @@ category: "Strategie"
 
 Je nach Studie liefern 80 bis 95 % aller KI-Projekte nicht die erwarteten Ergebnisse. RAND zählte 2024 über 80 % gescheiterte Vorhaben, das MIT (NANDA-Report, 2025) fand bei 95 % der GenAI-Piloten keinen messbaren Ergebnisbeitrag.
 
-Das ist keine Kritik an der Technologie. Es ist eine Kritik an der Erwartungshaltung und der Vorgehensweise.
+Die Kritik gilt der Erwartungshaltung und der Vorgehensweise, nicht der Technologie.
 
 Ich sehe regelmäßig, warum Projekte scheitern. Und fast immer liegt es an denselben Mustern.
 
@@ -60,7 +60,7 @@ Technologie wird eingeführt. Mitarbeiter werden nicht vorbereitet.
 
 Dann passiert das Vorhersehbare: Das System wird umgangen. Mitarbeiter finden Wege, es zu ignorieren oder zu sabotieren. Nicht aus Böswilligkeit, sondern aus Unsicherheit oder fehlendem Verständnis.
 
-Wer Mitarbeiter früh einbindet, erklärt und schult, verhindert das. Das ist kein Softfaktor, es ist Projektmanagement. Mehr dazu im Artikel [KI-Angst im Team](/blog/ki-angst-im-team).
+Wer Mitarbeiter früh einbindet, erklärt und schult, verhindert das. Das ist Projektmanagement, kein Softfaktor. Mehr dazu im Artikel [KI-Angst im Team](/blog/ki-angst-im-team).
 
 ## Muster 6: Kein klarer Erfolgsmaßstab
 

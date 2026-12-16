@@ -20,7 +20,7 @@ Der EU AI Act gilt seit August 2026 in weiten Teilen, und viele Mittelständler 
 
 Christoph Werner, Chef der Drogeriekette dm, hat den Unterschied in einem Interview treffend beschrieben: Deutschland fährt einen risikobasierten Ansatz. Erst wird eingeschränkt, dann erlaubt. Die USA fahren einen chancenbasierten Ansatz. Erst wird gemacht, danach klagt man sich durch die Konsequenzen.
 
-Das ist kein Zufall, sondern Kulturunterschied. Und es hat einen Preis: Werner sieht darin einen strukturellen Standortnachteil für deutsche Unternehmen, weil Investitionsentscheidungen unter Unsicherheit getroffen werden müssen.
+Dahinter steckt ein Kulturunterschied. Und es hat einen Preis: Werner sieht darin einen strukturellen Standortnachteil für deutsche Unternehmen, weil Investitionsentscheidungen unter Unsicherheit getroffen werden müssen.
 
 > Der EU AI Act schränkt nicht ein, was du tust. Er verlangt, dass du weißt, was du tust.
 
@@ -48,7 +48,7 @@ Drei Schritte, die vor jedem KI-Projekt sinnvoll sind:
 2. **Dokumentieren:** Auch bei geringem Risiko gilt: Wer welches Tool wofür nutzt, sollte nachvollziehbar sein.
 3. **Transparent bleiben:** Wenn Kunden mit einem KI-System interagieren (Chatbot, automatisierte Antwort), sollte das erkennbar sein.
 
-Das ist kein Hexenwerk. Es ist die gleiche Sorgfalt, die du bei sensiblen Kundendaten oder Compliance-Themen walten lässt, nur auf eine neue Fragestellung angewendet.
+Das ist die gleiche Sorgfalt, die du bei sensiblen Kundendaten oder Compliance-Themen walten lässt, nur auf eine neue Fragestellung angewendet.
 
 ## Dein nächster Schritt
 

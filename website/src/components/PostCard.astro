@@ -1,0 +1,27 @@
+---
+// Artikelkarte als weiße Kachel: Chip, Titel, Teaser, Datum.
+import type { CollectionEntry } from 'astro:content';
+import Tile from './Tile.astro';
+import Chip from './Chip.astro';
+import Icon from './Icon.astro';
+import { formatDate } from '@/lib/format';
+
+export interface Props {
+  post: CollectionEntry<'blog'>;
+  dateStyle?: 'short' | 'long';
+  headingLevel?: 'h2' | 'h3';
+  class?: string;
+  reveal?: boolean;
+  hidden?: boolean;
+  [key: `data-${string}`]: string | undefined;
+}
+
+const { post, dateStyle = 'long', headingLevel = 'h3', class: className = '', reveal = true, ...rest } = Astro.props;
+const H = headingLevel;
+---
+<Tile href={`${import.meta.env.BASE_URL}blog/${post.slug}`} variant="white" size="sm" reveal={reveal} class={className} {...rest}>
+  <div class="tile__meta mb-3.5"><Chip label={post.data.category} /></div>
+  <H class="h3 tile__title text-[1.12rem]">{post.data.title}</H>
+  <p class="muted mt-2 text-[0.9rem] leading-[1.55] line-clamp-2">{post.data.description}</p>
+  <div class="tile__foot"><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, dateStyle)}</time><Icon name="arrow" /></div>
+</Tile>

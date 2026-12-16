@@ -2,20 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Tile from '../components/Tile.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Datenschutzerklärung — Busche Cloud">
   <Header />
-  <main id="main" class="pt-32 pb-24">
-    <div class="max-w-2xl mx-auto px-6">
-      <a href={import.meta.env.BASE_URL} class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 text-sm mb-10 transition-colors group">
-        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        Zurück
-      </a>
-      <h1 class="text-3xl font-bold text-bone-50 mb-8">Datenschutzerklärung</h1>
-      <div class="prose prose-sm max-w-none prose-p:text-gray-400 prose-h2:text-bone-50 prose-h2:text-xl prose-h2:font-semibold prose-h3:text-gray-200 prose-h3:text-base prose-h3:font-semibold prose-a:text-brand-400 prose-a:no-underline hover:prose-a:text-brand-300">
+  <main id="main">
+    <section class="section-first">
+      <div class="wrap">
+        <div class="bento">
+          <Tile size="lg" class="flex flex-col lg:col-span-8">
+            <a class="back" href={import.meta.env.BASE_URL}><Icon name="arrow-left" /> Zurück</a>
+            <h1 class="h2">Datenschutzerklärung</h1>
+          </Tile>
+          <Tile variant="white" size="lg" class="legal lg:col-span-8">
+
 
         <h2>1. Verantwortlicher</h2>
         <p>
@@ -125,8 +127,10 @@ import Footer from '../components/Footer.astro';
           Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Oktober 2026. Durch die Weiterentwicklung der Website oder aufgrund geänderter gesetzlicher Vorgaben kann eine Anpassung dieser Datenschutzerklärung erforderlich werden.
         </p>
 
+          </Tile>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
   <Footer />
 </Layout>

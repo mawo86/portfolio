@@ -6,6 +6,15 @@ export const links = {
   newsletter: 'https://buttondown.com/api/emails/embed-subscribe/buschecloud',
 };
 
+// Eigenes Produkt (Seite /heiraten-sich). `ref` ist die Kampagnen-Kennung, die heiraten-sich.de
+// bis zum Konfigurator mitnimmt (dort in der Datenschutzerklärung beschrieben).
+export const heiratenSich = {
+  name: 'Heiraten sich',
+  domain: 'heiraten-sich.de',
+  home: 'https://heiraten-sich.de/?ref=busche-cloud',
+  base: 'https://heiraten-sich.de',
+};
+
 export const site = {
   url: 'https://busche.cloud',
   title: 'Busche Cloud',

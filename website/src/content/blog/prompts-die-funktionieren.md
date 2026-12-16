@@ -62,9 +62,9 @@ Ich nutze das, wenn ich komplexe Konzepte verschiedene Zielgruppen kommunizieren
 
 > Sie alle geben der KI eine Richtung, keine offene Frage.
 
-Der größte Fehler bei Prompts ist Vagheit. "Hilf mir mit meinem Text" ist kein Prompt. Es ist eine Einladung zu einer generischen Antwort. Je konkreter du sagst was du willst, desto konkreter bekommst du es.
+Der größte Fehler bei Prompts ist Vagheit. "Hilf mir mit meinem Text" ist kein Prompt. Es ist eine Einladung zu einer generischen Antwort. Je konkreter du sagst, was du willst, desto konkreter bekommst du es.
 
-Das ist kein Geheimwissen. Es ist das Gleiche wie mit einem menschlichen Kollegen: Wer klare Aufgaben stellt, bekommt bessere Ergebnisse als wer vage fragt.
+Das ist wie bei einem menschlichen Kollegen: Wer klare Aufgaben stellt, bekommt bessere Ergebnisse als wer vage fragt.
 
 ## Dein nächster Schritt
 

@@ -21,9 +21,11 @@ function rehypeLazyImages() {
 }
 
 export default defineConfig({
-  integrations: [tailwind(), mdx(), sitemap({ filter: (page) => !page.includes('/datenschutzerklaerung') })],
+  integrations: [tailwind({ applyBaseStyles: false }), mdx(), sitemap({ filter: (page) => !page.includes('/datenschutzerklaerung') })],
   site: 'https://busche.cloud',
   markdown: {
     rehypePlugins: [rehypeLazyImages],
+    // Heller Code-Stil passend zu Material Light (Tonfläche kommt aus src/styles/site.css).
+    shikiConfig: { theme: 'github-light' },
   },
 });

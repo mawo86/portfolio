@@ -1,0 +1,12 @@
+---
+// Kategorie-Chip. Die Tonfarbe kommt aus lib/tonal.ts (kategorieTonal).
+import { kategorieTonal, tonalClass, type Tonal } from '@/lib/tonal';
+export interface Props {
+  label: string;
+  tone?: Tonal;
+  class?: string;
+}
+const { label, tone, class: className = '' } = Astro.props;
+const t: Tonal = tone ?? kategorieTonal[label] ?? 'neutral';
+---
+<span class={`chip ${tonalClass[t]} ${className}`}>{label}</span>

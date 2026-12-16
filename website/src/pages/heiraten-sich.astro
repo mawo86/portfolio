@@ -1,0 +1,428 @@
+---
+// Produktseite für das eigene Projekt "Heiraten sich" (heiraten-sich.de).
+// Alle Angaben zu Preis, Umfang und Datenschutz stammen von heiraten-sich.de (Startseite, AGB,
+// Datenschutzerklärung, Stand 15.12.2026). Bei Änderungen dort hier nachziehen.
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import Tile from '@/components/Tile.astro';
+import Icon from '@/components/Icon.astro';
+import SectionHead from '@/components/SectionHead.astro';
+import MediaImage from '@/components/MediaImage.astro';
+import { heiratenSich } from '@/config/site';
+import { mediaUrl } from '@/lib/media';
+
+const title = 'Heiraten sich: private Hochzeitswebsite zum Selbstgestalten';
+const description =
+  'Heiraten sich ist mein eigenes Produkt: eine private Hochzeitsseite zum Selbstgestalten, auf Wunsch mit Zugangscode. 99 € einmalig, 24 Monate online, kein Abo.';
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+
+const facts = [
+  { label: 'Preis', value: '99 € einmalig' },
+  { label: 'Laufzeit', value: '24 Monate online' },
+  { label: 'Designs', value: 'Fünf zur Wahl' },
+  { label: 'Geld zurück', value: '30 Tage' },
+];
+
+const steps = [
+  {
+    title: 'Gestalten',
+    text: 'Design wählen, Texte eintragen, Foto hochladen und festlegen, wie Gäste zusagen: per E-Mail, WhatsApp oder eigenem Formular. Die Vorschau zeigt jede Änderung sofort. Bis zur Bestellung bleiben die Texte auf dem eigenen Gerät.',
+  },
+  {
+    title: 'Bezahlen',
+    text: 'Einmal 99 € über Stripe. In der Regel ist die Seite danach sofort online. Fällt der automatischen Prüfung etwas auf, sehe ich mir die Seite vor dem Start an und melde mich.',
+  },
+  {
+    title: 'Zugang verschicken',
+    text: 'Per Mail kommen der Link zur Seite, ein QR-Code und, falls gewählt, der Zugangscode. Damit baut sich das Paar auf heiraten-sich.de eine druckbare Karte und fertige Texte für WhatsApp oder E-Mail.',
+  },
+];
+
+const included = [
+  'Zugangscode für die Gäste, auf Wunsch auch ohne',
+  'Eigene Adresse, zum Beispiel anna-und-ben.heiraten-sich.de',
+  'Fünf Designs, eigene Texte, eigenes Foto',
+  '24 Monate online, danach wird die Seite geschlossen und Texte und Foto werden gelöscht',
+  'Ablauf mit Orten und Karten-Links, Kalender-Datei, Geschenke-Hinweis mit Link zur Wunschliste',
+  'Heute-Ansicht am Hochzeitstag, Druckansicht und große Schrift',
+  'Einladungs-Set mit QR-Code, Karte und WhatsApp-Nachricht',
+  '30 Tage Geld zurück ab Freischaltung, ohne Begründung',
+  'Hilfe per Mail',
+];
+
+const fits = [
+  'die Seite nur mit ihren Gästen teilen wollen',
+  'lieber einmal zahlen als ein Abo abzuschließen',
+  'keine Werbung auf ihrer Seite möchten',
+  'sich um Inhalte kümmern wollen statt um Technik und Layout',
+  'Zusagen direkt selbst bekommen möchten, ohne Umweg über einen Anbieter',
+];
+
+const privacy = [
+  { title: 'Kein Tracking, keine Werbung', text: 'Auf den Seiten der Paare läuft keine Analyse. Sie laden nichts von Dritten nach, auch keine Schriften. Nur mit Zugangscode gibt es ein technisch notwendiges Cookie, das sich merkt, dass der Code stimmte.' },
+  { title: 'Für Suchmaschinen gesperrt', text: 'Jede Paar-Seite ist auf noindex gesetzt. Eine Garantie, dass sie nie in einer Suche auftaucht, ist das nicht.' },
+  { title: 'Keine Gästedaten', text: 'Zusagen gehen direkt an das Paar. Gästelisten und Zusagen speichere ich nicht. Den Zugangscode speichere ich nur als Prüfwert (Hash), nicht im Klartext.' },
+  { title: 'Betrieb bei Cloudflare', text: 'Hosting und Speicher laufen bei Cloudflare, Mails über Resend, die Zahlung über Stripe. Die Verkaufsseite zählt Besuche mit GoatCounter, ohne Cookies.' },
+];
+
+const muster = [
+  { slug: 'lena-jonas', design: 'Klassisch', paar: 'Lena & Jonas', look: 'Vollbild-Foto, warme Sandtöne, Serifenschrift' },
+  { slug: 'mia-tobias', design: 'Wald', paar: 'Mia & Tobias', look: 'Foto links, Text rechts, ruhiges Grün' },
+  { slug: 'clara-felix', design: 'Weinberg', paar: 'Clara & Felix', look: 'Breites Foto, Karte darüber, Beerenrot' },
+  { slug: 'sofia-daniel', design: 'Modern', paar: 'Sofia & Daniel', look: 'Fette Schrift, Foto als Karte, kräftiges Blau' },
+  { slug: 'nora-paul', design: 'Strand', paar: 'Nora & Paul', look: 'Foto im Bogen, zentrierter Text, helles Petrol' },
+];
+
+const timeline = [
+  { date: '10. Oktober 2026', text: 'Erster Stand: Verkaufsseite, Konfigurator mit Live-Vorschau, fünf Muster' },
+  { date: '14. Oktober 2026', text: 'Name und Domain: Heiraten sich, heiraten-sich.de' },
+  { date: '1. November 2026', text: 'Zugangscode für Gäste eingebaut, Sofort-Start nach der Zahlung entwickelt' },
+  { date: '9. Dezember 2026', text: 'Bestellen und Sofort-Start sind freigeschaltet' },
+];
+
+const faq = [
+  {
+    q: 'Brauchen Gäste ein Konto oder eine App?',
+    a: 'Nein. Gäste scannen den QR-Code auf der Einladung oder tippen auf den Link. Ist ein Zugangscode gesetzt, geben sie ihn einmal ein.',
+  },
+  {
+    q: 'Wie kommen die Zusagen an?',
+    a: 'Das Paar wählt einen von drei Wegen: E-Mail, WhatsApp oder ein eigenes Formular. Bei E-Mail und WhatsApp öffnet sich eine fertige Nachricht an das Paar. Das eigene Formular gehört dem Paar, eine Anleitung liegt bei.',
+  },
+  {
+    q: 'Geht auch eine eigene Domain?',
+    a: 'Nein. Die Adresse lautet zum Beispiel anna-und-ben.heiraten-sich.de.',
+  },
+  {
+    q: 'Was passiert nach 24 Monaten?',
+    a: 'Dann wird die Seite geschlossen, Texte und Foto werden gelöscht. Wer die Adresse danach aufruft, sieht nur den Hinweis, dass die Seite geschlossen ist. Ein Abo, das sich verlängert, gibt es nicht.',
+  },
+  {
+    q: 'Steckt KI im Produkt?',
+    a: 'Nein. Die Texte schreiben die Paare selbst. KI habe ich beim Bauen eingesetzt, nicht im Produkt.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': canonical,
+  url: canonical,
+  name: title,
+  description,
+  inLanguage: 'de-DE',
+  author: { '@type': 'Person', name: 'Marlon Busche', url: 'https://busche.cloud' },
+  about: {
+    '@type': 'Product',
+    name: heiratenSich.name,
+    description: 'Private Hochzeitswebsite zum Selbstgestalten, auf Wunsch mit Zugangscode. 24 Monate online, kein Abo.',
+    url: `${heiratenSich.base}/`,
+    image: new URL(mediaUrl('heiraten-sich/konfigurator.webp'), Astro.site).toString(),
+    brand: { '@type': 'Brand', name: heiratenSich.name },
+    offers: {
+      '@type': 'Offer',
+      price: '99.00',
+      priceCurrency: 'EUR',
+      url: `${heiratenSich.base}/`,
+      seller: { '@type': 'Person', name: 'Marlon Busche' },
+    },
+  },
+};
+
+const ext = { target: '_blank', rel: 'noopener' } as const;
+---
+
+<Layout title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header />
+
+  <main id="main">
+    <!-- Kopf -->
+    <section class="section-first" aria-labelledby="hs-heading">
+      <div class="wrap">
+        <div class="bento">
+          <Tile size="lg" class="hero lg:col-span-8">
+            <div>
+              <span class="hero__badge"><span class="dot"></span>Mein Projekt</span>
+              <h1 id="hs-heading" class="h1">Heiraten sich.<br /><span class="accent">Die private Hochzeitsseite.</span></h1>
+              <p class="lead">Neben meinem Job habe ich ein kleines Produkt gebaut: Paare gestalten dort ihre eigene Hochzeitsseite, auf Wunsch mit Zugangscode. Einmal 99 €, 24 Monate online, kein Abo. Seit dem 9. Dezember 2026 kann man bestellen.</p>
+              <div class="flex flex-wrap gap-2.5">
+                <a class="btn btn-primary" href={heiratenSich.home} {...ext} data-track="heiraten-cta-kopf">Zu heiraten-sich.de <Icon name="external" /><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+                <a class="btn btn-ghost" href="#muster">Muster ansehen</a>
+              </div>
+            </div>
+          </Tile>
+          <dl class="facts reveal lg:col-span-4 lg:grid-cols-1 lg:[&>div]:flex lg:[&>div]:flex-col lg:[&>div]:justify-center">
+            {facts.map(f => (
+              <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+            ))}
+          </dl>
+          <figure class="reveal">
+            <MediaImage
+              file="heiraten-sich/konfigurator.webp"
+              alt="Konfigurator von heiraten-sich.de: links die Auswahl der fünf Designs, rechts die Live-Vorschau einer Hochzeitsseite auf einem Handy mit den Platzhalternamen Anna & Ben"
+              position="object-top"
+              parallax={false}
+              loading="eager"
+              class="aspect-[1440/862]"
+            />
+            <figcaption class="mt-3 px-1 text-[0.86rem] leading-normal text-bone-600">Der Konfigurator: links die Eingaben, rechts die Live-Vorschau. „Anna &amp; Ben“ sind Platzhalter, die Fotos in der Design-Auswahl stammen von Unsplash.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Worum es geht -->
+    <section class="section" aria-labelledby="idee-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Worum es geht" title="Ein Link statt vieler Nachrichten." id="idee-heading" />
+        <div class="bento">
+          <Tile variant="white" size="lg" class="lg:col-span-7">
+            <div class="about__text">
+              <p>Wann beginnt die Trauung, wo parkt man, was schenkt man? Auf einer Hochzeitsseite stehen Ablauf, Anreise, Hotels, Dresscode und Geschenkwünsche an einem Ort. Die Gäste schauen nach, statt zu fragen.</p>
+              <p>Heiraten sich ist eine Hochzeitswebsite zum Selbstgestalten. Auf Wunsch schützt ein Zugangscode die Seite, dann sieht sie nur, wer den Code vom Paar bekommt. Gäste scannen den QR-Code auf der Einladung oder tippen auf den Link.</p>
+              <p>Ändert sich etwas, passt das Paar Texte, Zeiten, Orte und Foto über einen privaten Link selbst an, bis die Seite schließt.</p>
+            </div>
+          </Tile>
+          <Tile class="lg:col-span-5">
+            <span class="label mb-4">Passt zu Paaren, die</span>
+            <ul class="hs-list">
+              {fits.map(item => <li>{item}</li>)}
+            </ul>
+            <span class="label mt-8 mb-4">Passt weniger, wenn sie</span>
+            <ul class="hs-list">
+              <li>eine eigene Domain möchten</li>
+              <li>Gästeliste, Sitzplan oder Fotoalbum auf der Seite brauchen</li>
+            </ul>
+          </Tile>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ablauf -->
+    <section class="section" aria-labelledby="ablauf-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Ablauf" title="Gestalten, bezahlen, verschicken." id="ablauf-heading" />
+        <div class="bento">
+          {steps.map((step, i) => (
+            <Tile class="md:col-span-4" style={`--d:${i * 80}ms`}>
+              <span class="label mb-4">Schritt {i + 1}</span>
+              <h3 class="h3 mb-3">{step.title}</h3>
+              <p class="muted leading-relaxed">{step.text}</p>
+            </Tile>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Preis und Umfang -->
+    <section class="section" aria-labelledby="preis-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Preis und Umfang" title="Ein Paket, ein Preis." id="preis-heading" />
+        <div class="bento">
+          <Tile variant="white" class="lg:col-span-7 lg:row-span-2">
+            <span class="label mb-4">Enthalten</span>
+            <ul class="hs-list">
+              {included.map(item => <li>{item}</li>)}
+            </ul>
+          </Tile>
+          <Tile class="lg:col-span-5">
+            <span class="label mb-3">Preis</span>
+            <p class="display text-[clamp(2.6rem,5vw,3.6rem)] leading-none font-bold tracking-tight">99&nbsp;€</p>
+            <p class="muted mt-3 leading-relaxed">Einmalig. Endpreis, ohne Umsatzsteuer (Kleinunternehmer nach §&nbsp;19&nbsp;UStG). Kein Abo.</p>
+          </Tile>
+          <Tile class="lg:col-span-5">
+            <span class="label mb-3">Bewusst nicht dabei</span>
+            <p class="muted leading-relaxed">Kein Konto, keine App, kein Hochzeitsmarktplatz mit Werbung. Keine Wunschliste zum Abhaken: Eine vorhandene Liste bei einem anderen Anbieter lässt sich verlinken.</p>
+          </Tile>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datenschutz -->
+    <section class="section" aria-labelledby="ds-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Datenschutz" title="Privat und datensparsam." id="ds-heading" />
+        <Tile variant="white">
+          <dl class="grid gap-x-10 gap-y-7 md:grid-cols-2">
+            {privacy.map(p => (
+              <div>
+                <dt class="h3 mb-2">{p.title}</dt>
+                <dd class="muted leading-relaxed">{p.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <div class="flex flex-wrap gap-x-6 gap-y-3 mt-8">
+            <a class="link-arrow" href={`${heiratenSich.base}/datenschutz/`} {...ext}>Datenschutzerklärung von heiraten-sich.de <Icon name="external" /><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+            <a class="link-arrow" href={`${heiratenSich.base}/so-pruefen-ihr-es/`} {...ext}>So lässt sich das nachprüfen <Icon name="external" /><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+          </div>
+        </Tile>
+      </div>
+    </section>
+
+    <!-- Muster -->
+    <section id="muster" class="section scroll-mt-24" aria-labelledby="muster-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Muster" title="Fünf Designs zum Anklicken." id="muster-heading" />
+        <div class="bento">
+          <figure class="reveal lg:col-span-7">
+            <MediaImage
+              file="heiraten-sich/muster-klassisch.webp"
+              alt="Muster-Hochzeitsseite im Design Klassisch: Vollbild-Foto eines Brautpaars in einer Hügellandschaft, darüber die erfundenen Namen Lena & Jonas, Datum, Ort und die Knöpfe Zur Zusage und Ablauf. Oben ein Balken mit dem Hinweis, dass Namen, Orte und Termine erfunden sind."
+              position="object-top"
+              parallax={false}
+              class="aspect-[1440/844]"
+            />
+            <figcaption class="mt-3 px-1 text-[0.86rem] leading-normal text-bone-600">Muster „Klassisch“. Lena &amp; Jonas sind erfunden, das Foto stammt von Unsplash.</figcaption>
+          </figure>
+          <figure class="reveal lg:col-span-5">
+            <MediaImage
+              file="heiraten-sich/muster-ablauf.webp"
+              alt="Abschnitt Der Tag aus dem Muster Klassisch: Zeitleiste mit Trauung um 14 Uhr, Sektempfang, Kaffee und Kuchen, Abendessen und Tanz, darunter der Knopf In den Kalender"
+              parallax={false}
+              class="aspect-[4/3] lg:aspect-auto lg:h-[calc(100%-2.4rem)]"
+            />
+            <figcaption class="mt-3 px-1 text-[0.86rem] leading-normal text-bone-600">Ablauf im selben Muster, mit Orten und Kalender-Datei.</figcaption>
+          </figure>
+          <Tile variant="white" class="tile-flush">
+            <ul class="hs-muster">
+              {muster.map(m => (
+                <li>
+                  <a href={`${heiratenSich.base}/muster/${m.slug}`} {...ext} data-track={`heiraten-muster-${m.slug}`}>
+                    <span class="hs-muster__design">{m.design}</span>
+                    <span class="hs-muster__paar">{m.paar}</span>
+                    <span class="hs-muster__look">{m.look}</span>
+                    <Icon name="external" />
+                    <span class="sr-only"> (öffnet in neuem Tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Tile>
+          <p class="text-[0.86rem] leading-normal text-bone-600 px-1">Alle Paare, Orte und Termine in den Mustern sind erfunden. Die Fotos zeigen Personen von Unsplash (freie Lizenz) und dienen nur zur Ansicht.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entstehung -->
+    <section class="section" aria-labelledby="entstehung-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Hintergrund" title="Wie es entstanden ist." id="entstehung-heading" />
+        <div class="bento">
+          <Tile variant="white" size="lg" class="lg:col-span-7">
+            <div class="about__text">
+              <p>Im Herbst 2026 habe ich entschieden, keine Beratung mehr anzubieten und stattdessen ein kleines Produkt neben meinem Job aufzubauen: wenig laufender Aufwand, einmal zahlen statt Abo. Aus rund hundert Ideen in acht Recherche-Runden blieb die Hochzeitsseite als erster Versuch übrig.</p>
+              <p>Geplant war anfangs ein Fragebogen, aus dem KI die Texte schreibt. Das habe ich verworfen. Die Paare tippen ihre Texte selbst, ich kümmere mich um Gestaltung, Technik und Betrieb.</p>
+              <p>Gebaut habe ich Heiraten sich mit Claude Code, fast alle Code-Änderungen sind gemeinsam damit entstanden. Die Entscheidungen lagen bei mir: nur ein Paket, keine eigenen Domains, keine Gästedaten, Hosting komplett bei Cloudflare.</p>
+            </div>
+          </Tile>
+          <Tile class="lg:col-span-5">
+            <span class="label mb-5">Stationen</span>
+            <ol class="hs-timeline">
+              {timeline.map(t => (
+                <li><span class="hs-timeline__date">{t.date}</span><span>{t.text}</span></li>
+              ))}
+            </ol>
+          </Tile>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fragen -->
+    <section class="section" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <SectionHead eyebrow="Fragen" title="Kurz beantwortet." id="faq-heading" />
+        <Tile variant="white" class="tile-flush">
+          <div class="hs-faq">
+            {faq.map(item => (
+              <details>
+                <summary><span>{item.q}</span><Icon name="chevron" /></summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </Tile>
+      </div>
+    </section>
+
+    <!-- Abschluss -->
+    <section class="section" aria-labelledby="cta-heading">
+      <div class="wrap">
+        <Tile size="lg" class="text-center">
+          <h2 id="cta-heading" class="h2 mx-auto max-w-[16em]">Ausprobieren kostet nichts.</h2>
+          <p class="lead mx-auto mt-4">Der Konfigurator läuft ohne Anmeldung, bezahlt wird erst bei der Bestellung.</p>
+          <a class="btn btn-primary mt-8" href={heiratenSich.home} {...ext} data-track="heiraten-cta-ende">Zu heiraten-sich.de <Icon name="external" /><span class="sr-only"> (öffnet in neuem Tab)</span></a>
+        </Tile>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .hs-list li {
+    position: relative;
+    padding-left: 1.1em;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: theme('colors.bone.200');
+  }
+  .hs-list li + li { margin-top: 10px; }
+  .hs-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.68em;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: theme('colors.brand.600');
+  }
+
+  .hs-muster li + li { border-top: 1px solid var(--line); }
+  .hs-muster a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2px 16px;
+    align-items: center;
+    padding: 18px clamp(20px, 3vw, 32px);
+    transition: background-color .2s;
+  }
+  .hs-muster a:hover { background: theme('colors.ink.800'); }
+  .hs-muster__design { font-family: theme('fontFamily.display'); font-weight: 700; font-size: 1.1rem; color: theme('colors.bone.50'); }
+  .hs-muster__paar { grid-column: 1; font-size: 0.9rem; color: theme('colors.bone.400'); }
+  .hs-muster__look { grid-column: 1; font-size: 0.9rem; color: theme('colors.bone.600'); }
+  .hs-muster a :global(svg) { grid-column: 2; grid-row: 1 / span 3; width: 18px; height: 18px; color: theme('colors.bone.600'); transition: color .2s; }
+  .hs-muster a:hover :global(svg) { color: theme('colors.brand.600'); }
+  @media (min-width: 820px) {
+    .hs-muster a { grid-template-columns: 9rem 11rem 1fr auto; }
+    .hs-muster__paar, .hs-muster__look { grid-column: auto; }
+    .hs-muster a :global(svg) { grid-column: auto; grid-row: auto; }
+  }
+
+  .hs-timeline li { display: grid; gap: 2px; padding-left: 18px; position: relative; }
+  .hs-timeline li + li { margin-top: 18px; }
+  .hs-timeline li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0.5em;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: theme('colors.brand.600');
+  }
+  .hs-timeline__date { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: theme('colors.bone.400'); }
+  .hs-timeline li span:last-child { font-family: theme('fontFamily.display'); font-weight: 600; line-height: 1.4; color: theme('colors.bone.50'); }
+
+  .hs-faq details + details { border-top: 1px solid var(--line); }
+  .hs-faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    padding: 20px clamp(20px, 3vw, 32px);
+    cursor: pointer;
+    list-style: none;
+    font-family: theme('fontFamily.display'); font-weight: 600; font-size: 1.05rem; color: theme('colors.bone.50');
+  }
+  .hs-faq summary::-webkit-details-marker { display: none; }
+  .hs-faq summary :global(svg) { flex: none; width: 18px; height: 18px; color: theme('colors.bone.600'); transition: transform .25s; }
+  .hs-faq details[open] summary :global(svg) { transform: rotate(180deg); }
+  .hs-faq p { padding: 0 clamp(20px, 3vw, 32px) 22px; max-width: 46em; line-height: 1.7; color: theme('colors.bone.400'); }
+</style>

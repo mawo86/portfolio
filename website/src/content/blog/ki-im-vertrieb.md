@@ -52,7 +52,7 @@ In der Praxis vergessen Vertriebsmitarbeiter regelmäßig Follow-ups. Nicht weil
 
 Automatisierte Follow-up-Sequenzen lösen das. Wenn in 7 Tagen keine Antwort kam, geht automatisch eine kurze Nachfass-Mail raus. KI kann den Ton dieser Mails anpassen: weniger aufdringlich als Tag 7, etwas direkter als Tag 14.
 
-Das ist keine Massen-Spam-Kampagne. Es ist strukturiertes Nachfassen bei qualifizierten Leads.
+Das ist strukturiertes Nachfassen bei qualifizierten Leads, keine Massen-Spam-Kampagne.
 
 ## Was KI im Vertrieb nicht kann
 

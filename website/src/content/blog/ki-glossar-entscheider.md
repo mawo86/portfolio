@@ -13,7 +13,7 @@ Du nickst. Du verstehst die Hälfte. Und du triffst trotzdem Entscheidungen, die
 
 Das hier ändert das.
 
-## A–F
+## A bis F
 
 **Agent / KI-Agent**
 Ein Sprachmodell, das nicht nur antwortet, sondern selbstständig Aufgaben ausführt. Es kann Tools nutzen, Informationen recherchieren, Code ausführen und mehrere Schritte planen. Agenten sind der nächste Entwicklungsschritt nach einfachen Chatbots.
@@ -33,7 +33,7 @@ Eine Zahlenfolge, die die Bedeutung eines Textes abbildet. Ähnliche Inhalte bek
 **Fine-Tuning**
 Ein vortrainiertes Modell wird zusätzlich auf unternehmenseigene Daten trainiert, damit es besser auf spezifische Aufgaben oder den Unternehmenskontext ausgerichtet ist. Aufwendig und teuer. Für die meisten Anwendungsfälle nicht nötig, RAG ist oft die bessere Alternative.
 
-## G–L
+## G bis L
 
 **Halluzination**
 Ein Sprachmodell gibt eine Antwort, die falsch ist, aber überzeugend klingt. Es "erfindet" Fakten, Quellen oder Zahlen. Das ist kein Bug, sondern ein systemisches Merkmal. Gegenmaßnahme: bei faktenkritischen Aufgaben immer gegenchecken.
@@ -50,7 +50,7 @@ Das technische Wort für das, was die meisten "KI" nennen. Ein sehr großes, auf
 **Latenz**
 Die Zeit, die ein Modell braucht, um zu antworten. Für Anwendungen, die in Echtzeit reagieren müssen (z.B. Chatbots im Kundenservice), ist niedrige Latenz wichtig. Für Batch-Verarbeitungen (z.B. nächtliche Berichterstellung) irrelevant.
 
-## M–R
+## M bis R
 
 **Multimodal**
 Ein Modell, das nicht nur Text, sondern auch Bilder, Audio oder andere Datentypen verarbeiten kann. Relevant für Anwendungsfälle wie Rechnungserkennung aus Fotos oder Analyse von Produktbildern.
@@ -64,7 +64,7 @@ Die Kunst, Prompts so zu formulieren, dass das Modell möglichst gute Ergebnisse
 **RAG (Retrieval-Augmented Generation)**
 Eine Technik, bei der das Modell nicht nur auf sein Trainingswissen zurückgreift, sondern aktiv in einer Wissensdatenbank sucht und die Ergebnisse in die Antwort einbezieht. Sehr relevant für unternehmensinterne Anwendungen: Dein Modell kennt deine Handbücher, Verträge und Richtlinien. Ohne Fine-Tuning.
 
-## S–Z
+## S bis Z
 
 **System-Prompt**
 Eine versteckte Anweisung, die vor jeder Nutzeranfrage geladen wird. Damit wird dem Modell gesagt, wie es sich verhalten soll: welche Rolle es einnimmt, welchen Ton es nutzt, was es nicht tun darf. Wichtig für Anwendungen, die konsistentes Verhalten brauchen.

@@ -1,11 +1,18 @@
 ---
 import Layout from './Layout.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import JsonLd from '../components/JsonLd.astro';
-import NewsletterSignup from '../components/NewsletterSignup.astro';
-import RelatedPosts from '../components/RelatedPosts.astro';
-import { chipKategorie } from '../lib/tonal';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import JsonLd from '@/components/JsonLd.astro';
+import NewsletterSignup from '@/components/NewsletterSignup.astro';
+import RelatedPosts from '@/components/RelatedPosts.astro';
+import Tile from '@/components/Tile.astro';
+import Chip from '@/components/Chip.astro';
+import Icon from '@/components/Icon.astro';
+import MediaImage from '@/components/MediaImage.astro';
+import { formatDate } from '@/lib/format';
+import { articleImage } from '@/lib/media';
+
+type PagerPost = { slug: string; title: string; date: Date };
 
 export interface Props {
   title: string;
@@ -13,161 +20,144 @@ export interface Props {
   date: Date;
   tags: string[];
   category: string;
+  slug: string;
   readingTime?: number;
-  prevPost?: { slug: string; title: string } | null;
-  nextPost?: { slug: string; title: string } | null;
+  toc?: { slug: string; text: string }[];
+  total?: number;
+  prevPost?: PagerPost | null;
+  nextPost?: PagerPost | null;
 }
 
-const { title, description, date, category, readingTime, prevPost, nextPost } = Astro.props;
+const { title, description, date, category, slug, readingTime, toc = [], total, prevPost, nextPost } = Astro.props;
 
-const formattedDate = new Intl.DateTimeFormat('de-DE', {
-  year: 'numeric',
-  month: 'long',
-  day: 'numeric',
-}).format(date);
-
+const BASE = import.meta.env.BASE_URL;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
-const slug = Astro.url.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
 const ogRoute = `blog/${slug}`;
+const showToc = toc.length >= 2;
+const pager = [
+  prevPost ? { label: 'Vorheriger Artikel', post: prevPost } : null,
+  nextPost ? { label: 'Nächster Artikel', post: nextPost } : null,
+].filter((p): p is { label: string; post: PagerPost } => p !== null);
 ---
 
-<Layout title={`${title} — Busche Cloud`} description={description} ogRoute={ogRoute}>
+<Layout title={`${title} | Busche Cloud`} description={description} ogRoute={ogRoute}>
   <JsonLd title={title} description={description} date={date} url={canonicalURL} slot="head" />
+  <div class="progress" id="lesefortschritt" aria-hidden="true"></div>
   <Header />
-  <main id="main" class="pt-36 lg:pt-44 pb-24">
-
-    <!-- Kopf -->
-    <div id="lesefortschritt" class="fixed top-0 left-0 h-[3px] w-0 bg-brand-600 z-[60] transition-[width] duration-150" aria-hidden="true"></div>
-    <div class="max-w-3xl mx-auto px-6 mb-14">
-      <a href={`${import.meta.env.BASE_URL}blog`} class="inline-flex items-center gap-2 text-bone-600 hover:text-bone-50 text-sm mb-10 transition-colors group">
-        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5M11 18l-6-6 6-6" />
-        </svg>
-        Alle Artikel
-      </a>
-
-      <p class="mb-5"><span class={chipKategorie(category)}>{category}</span></p>
-
-      <h1 class="font-display font-bold text-bone-50 text-[2.3rem] sm:text-[3rem] lg:text-[3.5rem] leading-[1.02] tracking-tight mb-6" style="text-wrap: balance;">{title}</h1>
-
-      <p class="text-bone-400 text-[1.15rem] leading-relaxed mb-8">{description}</p>
-
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-bone-600 pt-6 border-t border-bone-50/10">
-        <span class="text-bone-200">Marlon Busche</span>
-        <span aria-hidden="true">·</span>
-        <time datetime={date.toISOString()}>{formattedDate}</time>
-        {readingTime && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span aria-label={`${readingTime} Minuten Lesezeit`}>{readingTime} Min. Lesezeit</span>
-          </>
-        )}
-      </div>
-    </div>
-
-    <!-- Artikel -->
-    <article class="max-w-[680px] mx-auto px-6" data-pagefind-body data-pagefind-meta={`title:${title}`}>
-      <div class="
-        prose max-w-none
-
-        prose-p:text-bone-200 prose-p:leading-[1.9] prose-p:text-[1.1rem]
-        prose-p:mb-8
-
-        prose-h2:text-bone-50 prose-h2:font-display prose-h2:font-bold prose-h2:text-[1.9rem]
-        prose-h2:mt-20 prose-h2:mb-6 prose-h2:tracking-tight prose-h2:leading-tight
-
-        prose-h3:text-bone-50 prose-h3:font-display prose-h3:font-semibold prose-h3:text-[1.35rem]
-        prose-h3:mt-14 prose-h3:mb-4 prose-h3:tracking-tight
-
-        prose-strong:text-bone-50 prose-strong:font-semibold
-
-        prose-a:text-bone-50 prose-a:no-underline prose-a:font-normal
-        prose-a:border-b prose-a:border-brand-400/50
-        hover:prose-a:border-brand-300 hover:prose-a:text-brand-300
-        prose-a:transition-colors prose-a:duration-150
-
-        prose-ul:my-8 prose-ul:space-y-3
-        prose-ol:my-8 prose-ol:space-y-3
-        prose-li:text-bone-200 prose-li:leading-[1.8] prose-li:pl-1
-        prose-li:marker:text-brand-400
-
-        prose-blockquote:border-l-2 prose-blockquote:border-brand-400 prose-blockquote:not-italic
-        prose-blockquote:bg-ink-800 prose-blockquote:rounded-r-2xl
-        prose-blockquote:px-7 prose-blockquote:py-6 prose-blockquote:my-12
-        prose-blockquote:text-bone-50 prose-blockquote:text-[1.2rem] prose-blockquote:font-display prose-blockquote:font-medium
-        prose-blockquote:leading-[1.6]
-
-        prose-hr:border-none prose-hr:my-16
-        prose-hr:before:content-['···'] prose-hr:before:block
-        prose-hr:before:text-center prose-hr:before:text-bone-600
-        prose-hr:before:text-2xl prose-hr:before:tracking-[0.5em]
-
-        prose-img:rounded-2xl prose-img:my-10 prose-img:w-full
-
-        prose-figcaption:text-bone-600 prose-figcaption:text-sm
-        prose-figcaption:text-center prose-figcaption:-mt-6 prose-figcaption:mb-10
-
-        prose-code:text-brand-800 prose-code:bg-ink-800 prose-code:px-1.5
-        prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:font-normal
-        prose-code:border prose-code:border-bone-50/10
-        prose-code:before:content-none prose-code:after:content-none
-      ">
-        <slot />
-      </div>
-
-      <!-- Autor -->
-      <div class="mt-16 pt-10 border-t border-bone-50/10 flex items-start gap-5">
-        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-600 text-white flex items-center justify-center font-display font-bold text-lg">
-          M
+  <main id="main">
+    <section class="section-first">
+      <div class="wrap">
+        <div class="bento">
+          <Tile size="lg" class="flex flex-col lg:col-span-8">
+            <a class="back" href={`${BASE}blog`}><Icon name="arrow-left" /> Alle Artikel</a>
+            <Chip label={category} class="self-start mb-5" />
+            <h1 class="display article-title mb-5">{title}</h1>
+            <p class="lead !text-bone-400 mb-7">{description}</p>
+            <div class="byline">
+              <strong>Marlon Busche</strong>
+              <span aria-hidden="true">·</span>
+              <time datetime={date.toISOString()}>{formatDate(date)}</time>
+              {readingTime && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{readingTime} Min. Lesezeit</span>
+                </>
+              )}
+            </div>
+          </Tile>
+          <MediaImage {...articleImage(slug)} loading="eager" reveal class="media-fill lg:col-span-4" />
         </div>
-        <div>
-          <p class="text-bone-50 font-semibold text-sm">Marlon Busche</p>
-          <p class="text-bone-400 text-sm leading-relaxed mt-1">
-            Tagsüber Global AI Manager. Hier schreibe ich auf, was von KI und Automatisierung in der Praxis hängen bleibt.
-          </p>
+
+        <div class="grid gap-7 mt-[clamp(40px,6vw,72px)] lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)_minmax(0,2fr)] lg:gap-12 lg:items-start">
+          <aside class="min-w-0">
+            {showToc && (
+              <details class="toc" open data-toc>
+                <summary>Inhalt <Icon name="chevron" /></summary>
+                <ol>
+                  {toc.map(h => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+                </ol>
+              </details>
+            )}
+          </aside>
+          <article class="article-body min-w-0" data-pagefind-body data-pagefind-meta={`title:${title}`}>
+            <slot />
+          </article>
         </div>
       </div>
+    </section>
 
-      <!-- Newsletter -->
-      <div class="mt-5">
-        <NewsletterSignup compact />
-      </div>
-
-      <!-- Vor / Zurück -->
-      {(prevPost || nextPost) && (
-        <nav class="mt-12 pt-8 border-t border-bone-50/10 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {prevPost ? (
-            <a href={`${import.meta.env.BASE_URL}blog/${prevPost.slug}`} class="group flex flex-col gap-1.5">
-              <span class="text-[0.7rem] text-bone-600 uppercase tracking-[0.14em]">Vorheriger Artikel</span>
-              <span class="font-display font-medium text-bone-200 group-hover:text-brand-300 transition-colors leading-snug">{prevPost.title}</span>
-            </a>
-          ) : <div />}
-          {nextPost && (
-            <a href={`${import.meta.env.BASE_URL}blog/${nextPost.slug}`} class="group flex flex-col gap-1.5 sm:text-right sm:items-end">
-              <span class="text-[0.7rem] text-bone-600 uppercase tracking-[0.14em]">Nächster Artikel</span>
-              <span class="font-display font-medium text-bone-200 group-hover:text-brand-300 transition-colors leading-snug">{nextPost.title}</span>
-            </a>
+    <section class="section" aria-label="Nach dem Artikel">
+      <div class="wrap">
+        <div class="bento">
+          <Tile variant="white" class="flex gap-4 items-start lg:col-span-4">
+            <span class="avatar" aria-hidden="true">M</span>
+            <div>
+              <strong class="text-bone-50 text-[0.95rem]">Marlon Busche</strong>
+              <p class="mt-1 text-[0.92rem] leading-relaxed text-bone-400">Tagsüber Global AI Manager. Hier schreibe ich auf, was von KI und Automatisierung in der Praxis hängen bleibt.</p>
+            </div>
+          </Tile>
+          <NewsletterSignup compact class="lg:col-span-8" />
+          {pager.map(p => (
+            <Tile href={`${BASE}blog/${p.post.slug}`} variant="white" size="sm" class="lg:col-span-6">
+              <span class="label mb-2.5">{p.label}</span>
+              <span class="h3 display tile__title block text-[1.08rem]">{p.post.title}</span>
+              <div class="tile__foot"><time datetime={p.post.date.toISOString()}>{formatDate(p.post.date)}</time><Icon name="arrow" /></div>
+            </Tile>
+          ))}
+          {pager.length < 2 && (
+            <Tile href={`${BASE}blog`} size="sm" class="lg:col-span-6">
+              <span class="label mb-2.5">Übersicht</span>
+              <span class="h3 display tile__title block text-[1.08rem]">{total ? `Alle ${total} Artikel im Blog` : 'Alle Artikel im Blog'}</span>
+              <div class="tile__foot"><span>Nach Thema filtern</span><Icon name="arrow" /></div>
+            </Tile>
           )}
-        </nav>
-      )}
+        </div>
 
-      <RelatedPosts currentSlug={slug} category={category} />
-    </article>
+        <RelatedPosts currentSlug={slug} category={category} />
+      </div>
+    </section>
   </main>
   <Footer />
 </Layout>
 
 <script>
-  // Lesefortschritt als dünne Linie am oberen Rand
+  // Lesefortschritt (dünne Linie oben) und Inhaltsverzeichnis mit aktivem Abschnitt.
   const bar = document.getElementById('lesefortschritt');
-  const article = document.querySelector('article');
-  function fortschritt() {
-    if (!bar || !article) return;
-    const rect = article.getBoundingClientRect();
-    const total = rect.height - window.innerHeight;
-    const done = Math.min(Math.max(-rect.top, 0), Math.max(total, 1));
-    bar.style.width = `${(done / Math.max(total, 1)) * 100}%`;
+  const body = document.querySelector<HTMLElement>('.article-body');
+  const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+  if (toc && !desktop.matches) toc.open = false;
+
+  const tocLinks = toc ? Array.from(toc.querySelectorAll<HTMLAnchorElement>('a')) : [];
+  const heads = tocLinks.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1))));
+
+  // Mobil: nach Klick auf einen Eintrag wieder einklappen
+  tocLinks.forEach((a) => a.addEventListener('click', () => {
+    if (toc && !desktop.matches) toc.open = false;
+  }));
+
+  let ticking = false;
+  function update() {
+    if (bar && body) {
+      const r = body.getBoundingClientRect();
+      const total = Math.max(r.height - window.innerHeight, 1);
+      const done = Math.min(Math.max(-r.top + 120, 0), total);
+      bar.style.transform = `scaleX(${(done / total).toFixed(4)})`;
+    }
+    if (heads.length) {
+      let current = -1;
+      heads.forEach((h, i) => {
+        if (h && h.getBoundingClientRect().top < window.innerHeight * 0.3) current = i;
+      });
+      tocLinks.forEach((a, i) => (i === current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }
+    ticking = false;
   }
-  window.addEventListener('scroll', fortschritt, { passive: true });
-  fortschritt();
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  update();
 </script>
