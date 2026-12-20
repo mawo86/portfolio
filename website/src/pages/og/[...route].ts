@@ -7,6 +7,7 @@ const pages = Object.fromEntries([
   ...blog.map(p => [`blog/${p.slug}`, { title: p.data.title, description: p.data.description, tag: p.data.category }]),
   ['index', { title: 'KI und Automatisierung aus der Praxis.', description: 'Busche Cloud · Was funktioniert, welche Werkzeuge taugen und was nicht', tag: 'Busche Cloud' }],
   ['blog', { title: 'Aus der Praxis', description: 'Was bei KI im Mittelstand funktioniert. Und was nicht.', tag: 'Blog' }],
+  ['heiraten-sich', { title: 'Heiraten sich', description: 'Mein Projekt: eine private Hochzeitsseite zum Selbstgestalten. 99 € einmalig, 24 Monate online, kein Abo.', tag: 'Projekt' }],
   ['tools', { title: 'Womit ich arbeite', description: 'Tools, die bei mir wirklich im Einsatz sind', tag: 'Tools' }],
 ]);
 

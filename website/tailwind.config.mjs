@@ -61,6 +61,28 @@ export default {
           purple:  '#E9DDFF', 'purple-900': '#21005D',
           teal:    '#C2E7E4', 'teal-900':   '#00332F',
         },
+        // Kräftige Markerfarben (Punkte, Balken) zu den Tonflächen. Nur für kleine Signale.
+        solid: {
+          blue:    '#0B57D0',
+          green:   '#1E8E3E',
+          yellow:  '#E37400',
+          red:     '#D93025',
+          purple:  '#7B4FD6',
+          teal:    '#0F8B8D',
+          neutral: '#1F1F1F',
+        },
+      },
+      // Radien des Tonflächen-Rasters: Kachel, kleine Kachel, Element.
+      borderRadius: {
+        tile: '28px',
+        'tile-sm': '20px',
+        el: '14px',
+      },
+      maxWidth: {
+        wrap: '1200px',
+      },
+      transitionTimingFunction: {
+        calm: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
       scrollMargin: {
         'header': '6rem',

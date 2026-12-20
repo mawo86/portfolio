@@ -1,0 +1,21 @@
+---
+// Kopf einer Sektion: Eyebrow, H2 und optional ein Link rechts (ab md sichtbar).
+import Icon from './Icon.astro';
+export interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+  link?: { href: string; label: string };
+  class?: string;
+}
+const { eyebrow, title, id, link, class: className = '' } = Astro.props;
+---
+<div class={`section-head ${className}`}>
+  <div>
+    <span class="eyebrow">{eyebrow}</span>
+    <h2 id={id} class="h2">{title}</h2>
+  </div>
+  {link && (
+    <a class="link-arrow hidden md:inline-flex whitespace-nowrap" href={link.href}>{link.label} <Icon name="arrow" /></a>
+  )}
+</div>

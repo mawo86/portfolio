@@ -28,7 +28,7 @@ Niemand spart eine Stunde durch einen Prompt. Das Bild, das man im LinkedIn-Feed
 
 Was wirklich passiert: Eine E-Mail, die acht Minuten gedauert hätte, ist in drei fertig. Ein Excel-Ausdruck, für den ich eine Stunde gebraucht hätte, ist in fünfzehn Minuten da. Eine Recherche, die ich sonst am Wochenende gemacht hätte, ist am Donnerstagnachmittag erledigt. Keins dieser Einzelereignisse ist spektakulär. Summiert über einen Arbeitstag sind es zwei Stunden. Über ein Jahr ein voller Arbeitsmonat.
 
-Das ist nicht transformativ. Es ist kumulativ. Und kumulativ ist am Ende das, was zählt.
+Transformativ ist das nicht, aber es summiert sich, und am Ende zählt genau das.
 
 Der Unterschied, den ich merke, ist nicht, dass ich mehr schaffe. Es ist, dass ich abends weniger erschöpft bin. Der Reibungsverlust zwischen "ich müsste mal" und "ist erledigt" ist kleiner geworden. Das klingt nach wenig. Es ist viel.
 
@@ -40,7 +40,7 @@ Ich treffe keine größere Entscheidung mehr, ohne sie vorher mit KI durchzugehe
 
 Ein Beispiel aus dem letzten Herbst. Ich bereitete eine Vorlage vor, mit der ich meinen Vorgesetzten von einer bestimmten Tool-Entscheidung überzeugen wollte. Fühlte sich schlüssig an. Ich habe KI gebeten, mir die fünf stärksten Gründe zu nennen, warum genau dieser Vorschlag eine schlechte Idee sein könnte. Drei der fünf Argumente hatte ich nicht auf dem Schirm. Eins davon war entscheidend. Ich habe die Vorlage umgeschrieben. Im Meeting kam genau dieser Einwand. Ich hatte eine Antwort darauf.
 
-Das ist keine Magie. Es ist strukturierte Selbstkritik. Früher hätte ich einen Kollegen angerufen. Heute mache ich es beim ersten Entwurf, noch bevor ich überhaupt einen Kollegen nerven würde. Den konkreten Prompt dafür habe ich in [5 Prompts aus dem echten Alltag](/blog/prompts-die-funktionieren) aufgeschrieben.
+Das ist strukturierte Selbstkritik, keine Magie. Früher hätte ich einen Kollegen angerufen. Heute mache ich es beim ersten Entwurf, noch bevor ich überhaupt einen Kollegen nerven würde. Den konkreten Prompt dafür habe ich in [5 Prompts aus dem echten Alltag](/blog/prompts-die-funktionieren) aufgeschrieben.
 
 > KI als Sparringspartner ist mehr wert als KI als Texter. Texte kann ich auch selbst schreiben. Einen geduldigen, belesenen, rund um die Uhr verfügbaren Gegenargument-Generator hatte ich vorher nicht.
 

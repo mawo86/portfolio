@@ -1,0 +1,31 @@
+---
+// Kachel des Tonflächen-Rasters. Spalten setzt der Aufrufer per Tailwind (z. B. lg:col-span-8).
+// variant: tone = Tonfläche ink-800, white = weiße Karte mit feiner Kontur, tonal = hellblau (nur Newsletter).
+import type { HTMLAttributes } from 'astro/types';
+
+type Variant = 'tone' | 'white' | 'tonal';
+type Size = 'md' | 'lg' | 'sm';
+
+export interface Props extends HTMLAttributes<'a'> {
+  as?: 'div' | 'a' | 'section' | 'article' | 'aside' | 'nav' | 'dl';
+  variant?: Variant;
+  size?: Size;
+  reveal?: boolean;
+}
+
+const {
+  as = 'div',
+  href,
+  variant = 'tone',
+  size = 'md',
+  reveal = true,
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const Tag = href ? 'a' : as;
+const variantClass: Record<Variant, string> = { tone: '', white: 'tile-white', tonal: 'tile-tonal' };
+const sizeClass: Record<Size, string> = { md: '', lg: 'tile-lg', sm: 'tile-sm' };
+const classes = ['tile', variantClass[variant], sizeClass[size], reveal ? 'reveal' : '', className].filter(Boolean).join(' ');
+---
+<Tag class={classes} href={href} {...rest}><slot /></Tag>

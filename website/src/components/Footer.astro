@@ -1,62 +1,49 @@
 ---
+// Footer als Kachel: Marke links, Linkspalten rechts, darunter Rechtliches.
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { links } from '@/config/site';
+
 const year = new Date().getFullYear();
 const BASE = import.meta.env.BASE_URL;
 ---
 
-<footer class="relative bg-ink-950 border-t border-bone-50/[0.06]" role="contentinfo">
-  <div class="max-w-7xl mx-auto px-6 lg:px-10 pt-16 pb-10">
-    <div class="grid md:grid-cols-12 gap-12 md:gap-8">
-
-      <!-- Brand -->
-      <div class="md:col-span-5">
+<footer class="pt-[clamp(56px,8vw,104px)] pb-4" role="contentinfo">
+  <div class="wrap">
+    <div class="tile grid gap-10 min-[820px]:grid-cols-[5fr_7fr]">
+      <div>
         <Logo size="sm" />
-        <p class="mt-5 text-bone-400 text-[0.95rem] leading-relaxed max-w-sm">
-          Notizen zu KI und Automatisierung aus der Praxis. Aus Ostwestfalen-Lippe.
+        <p class="mt-[18px] mb-[22px] max-w-[26em] text-[0.95rem] leading-relaxed text-bone-400">
+          Notizen zu KI und Automatisierung aus der Praxis. Aus Oerlinghausen.
         </p>
-        <a
-          href={`${BASE}#newsletter`}
-          class="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-bone-50 hover:text-brand-300 transition-colors group"
-        >
-          Newsletter abonnieren
-          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
-        </a>
+        <a class="link-arrow" href={`${BASE}#newsletter`}>Newsletter abonnieren <Icon name="arrow" /></a>
       </div>
-
-      <!-- Links -->
-      <div class="md:col-span-7 grid grid-cols-2 gap-8">
+      <div class="footer-cols grid grid-cols-2 gap-6">
         <div>
-          <p class="text-[0.7rem] font-semibold text-bone-600 uppercase tracking-[0.18em] mb-4">Seiten</p>
-          <ul class="flex flex-col gap-2.5">
-            <li><a href={`${BASE}blog`} class="text-sm text-bone-400 hover:text-bone-50 transition-colors">Blog</a></li>
-            <li><a href={`${BASE}tools`} class="text-sm text-bone-400 hover:text-bone-50 transition-colors">Tools</a></li>
-            <li><a href={`${BASE}#ueber-mich`} class="text-sm text-bone-400 hover:text-bone-50 transition-colors">Über mich</a></li>
+          <span class="label mb-3.5">Seiten</span>
+          <ul class="space-y-2.5">
+            <li><a href={`${BASE}blog`}>Blog</a></li>
+            <li><a href={`${BASE}tools`}>Tools</a></li>
+            <li><a href={`${BASE}heiraten-sich`} data-track="heiraten-footer">Projekt: Heiraten sich</a></li>
+            <li><a href={`${BASE}#ueber-mich`}>Über mich</a></li>
           </ul>
         </div>
         <div>
-          <p class="text-[0.7rem] font-semibold text-bone-600 uppercase tracking-[0.18em] mb-4">Kontakt</p>
-          <ul class="flex flex-col gap-2.5">
-            <li><a href="https://linkedin.com/in/marlon-b-26203116a" target="_blank" rel="noopener noreferrer" class="text-sm text-bone-400 hover:text-bone-50 transition-colors">LinkedIn</a></li>
-            <li><a href={`${BASE}#newsletter`} class="text-sm text-bone-400 hover:text-bone-50 transition-colors">Newsletter</a></li>
-            <li>
-              <a href="/rss.xml" target="_blank" class="text-sm text-bone-400 hover:text-bone-50 transition-colors inline-flex items-center gap-1.5">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6.18" cy="17.82" r="2.18"/><path d="M4 4.44v2.83c7.03 0 12.73 5.7 12.73 12.73h2.83c0-8.59-6.97-15.56-15.56-15.56zm0 5.66v2.83c3.9 0 7.07 3.17 7.07 7.07h2.83c0-5.47-4.43-9.9-9.9-9.9z"/></svg>
-                RSS
-              </a>
-            </li>
+          <span class="label mb-3.5">Kontakt</span>
+          <ul class="space-y-2.5">
+            <li><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={`${BASE}#newsletter`}>Newsletter</a></li>
+            <li><a href={`${BASE}rss.xml`} class="inline-flex items-center gap-1.5"><Icon name="rss" class="w-3.5 h-3.5" />RSS</a></li>
           </ul>
         </div>
       </div>
     </div>
-
-    <div class="mt-14 pt-6 border-t border-bone-50/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-xs text-bone-600">© {year} Busche Cloud · Marlon Busche · Ostwestfalen-Lippe</p>
-      <div class="flex gap-5">
-        <a href={`${BASE}impressum`} class="text-xs text-bone-600 hover:text-bone-200 transition-colors">Impressum</a>
-        <a href={`${BASE}datenschutz`} class="text-xs text-bone-600 hover:text-bone-200 transition-colors">Datenschutz</a>
-      </div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mt-2 px-2 pt-[18px] pb-1 text-[0.78rem] text-bone-600">
+      <p>© {year} Busche Cloud · Marlon Busche · Oerlinghausen</p>
+      <nav class="flex gap-5" aria-label="Rechtliches">
+        <a class="hover:text-bone-50 transition-colors" href={`${BASE}impressum`}>Impressum</a>
+        <a class="hover:text-bone-50 transition-colors" href={`${BASE}datenschutz`}>Datenschutz</a>
+      </nav>
     </div>
   </div>
 </footer>

@@ -32,15 +32,13 @@ Das klingt nach einer Verlustrechnung. Aber es ist keine. Denn die wegfallenden 
 
 ## Der Kompetenz-Spread
 
-Hier liegt das eigentliche Problem.
-
 Wer KI als Werkzeug beherrscht, ist produktiver. Deutlich. Ich schreibe Texte in einem Drittel der Zeit. Ich analysiere Daten, für die ich früher Stunden gebraucht hätte, in Minuten. Ich entwickle Produkte, für die ich Entwickler gebraucht hätte, selbst.
 
 Wer KI nicht nutzt, arbeitet langsamer. Das bedeutet: In einem Team mit gemischter KI-Kompetenz entsteht eine Lücke. Die wird sichtbar. Die hat Konsequenzen.
 
-Nicht weil die KI die Stelle besetzt. Sondern weil der Mensch, der KI beherrscht, einfach mehr schafft.
+Nicht die KI besetzt die Stelle. Der Mensch, der KI beherrscht, schafft einfach mehr.
 
-Das ist der eigentliche Job-Effekt. Kein Roboter, der Menschen ersetzt. Sondern Menschen mit KI-Kompetenz, die Menschen ohne KI-Kompetenz überflügeln.
+Das ist der Job-Effekt: Der Effekt kommt weniger von KI, die Stellen ersetzt, als von Menschen mit KI-Kompetenz, die Menschen ohne KI-Kompetenz überflügeln.
 
 ## Was das für Arbeitnehmer bedeutet
 

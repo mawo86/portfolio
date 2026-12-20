@@ -27,13 +27,13 @@ export const tonalText: Record<Tonal, string> = {
 
 /** Kräftige Variante für kleine Marker (Punkte, Balken). */
 export const tonalSolid: Record<Tonal, string> = {
-  blue: 'bg-brand-600',
-  green: 'bg-[#1E8E3E]',
-  yellow: 'bg-[#E37400]',
-  red: 'bg-[#D93025]',
-  purple: 'bg-[#7B4FD6]',
-  teal: 'bg-[#0F8B8D]',
-  neutral: 'bg-bone-50',
+  blue: 'bg-solid-blue',
+  green: 'bg-solid-green',
+  yellow: 'bg-solid-yellow',
+  red: 'bg-solid-red',
+  purple: 'bg-solid-purple',
+  teal: 'bg-solid-teal',
+  neutral: 'bg-solid-neutral',
 };
 
 export const kategorieTonal: Record<string, Tonal> = {

@@ -2,20 +2,22 @@
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Tile from '../components/Tile.astro';
+import Icon from '../components/Icon.astro';
 ---
 
 <Layout title="Impressum — Busche Cloud">
   <Header />
-  <main id="main" class="pt-32 pb-24">
-    <div class="max-w-2xl mx-auto px-6">
-      <a href={import.meta.env.BASE_URL} class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 text-sm mb-10 transition-colors group">
-        <svg class="w-4 h-4 transition-transform group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-        </svg>
-        Zurück
-      </a>
-      <h1 class="text-3xl font-bold text-bone-50 mb-8">Impressum</h1>
-      <div class="prose prose-sm max-w-none prose-p:text-gray-400 prose-h2:text-bone-50 prose-h2:text-xl prose-h2:font-semibold">
+  <main id="main">
+    <section class="section-first">
+      <div class="wrap">
+        <div class="bento">
+          <Tile size="lg" class="flex flex-col lg:col-span-8">
+            <a class="back" href={import.meta.env.BASE_URL}><Icon name="arrow-left" /> Zurück</a>
+            <h1 class="h2">Impressum</h1>
+          </Tile>
+          <Tile variant="white" size="lg" class="legal lg:col-span-8">
+
 
         <h2>Angaben gemäß § 5 TMG</h2>
         <p>
@@ -75,8 +77,10 @@ import Footer from '../components/Footer.astro';
           Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitte ich um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werde ich derartige Inhalte umgehend entfernen.
         </p>
 
+          </Tile>
+        </div>
       </div>
-    </div>
+    </section>
   </main>
   <Footer />
 </Layout>

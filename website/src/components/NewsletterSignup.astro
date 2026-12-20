@@ -1,103 +1,87 @@
 ---
+// Newsletter-Kachel (hellblaue Tonfläche, die einzige im Raster). Versand an Buttondown per fetch.
+// full: große Kachel mit H2 (Startseite, Blog). compact: schmale Variante unter Artikeln.
+import Tile from './Tile.astro';
+import { links } from '@/config/site';
+
 export interface Props {
   compact?: boolean;
+  class?: string;
+  headingId?: string;
 }
 
-const { compact = false } = Astro.props;
-const action = 'https://buttondown.com/api/emails/embed-subscribe/buschecloud';
-
-// Eindeutige ID, damit mehrere Instanzen auf einer Seite nebeneinander funktionieren
+const { compact = false, class: className = '', headingId } = Astro.props;
+const action = links.newsletter;
+const privacy = `${import.meta.env.BASE_URL}datenschutz#newsletter`;
+// Eindeutige ID, damit mehrere Instanzen auf einer Seite funktionieren
 const id = 'nl-' + Math.random().toString(36).slice(2, 9);
 ---
 
 {compact ? (
-  <div class="p-6 sm:p-7 bg-ink-800 border border-bone-50/[0.08] rounded-2xl" data-newsletter-root={id}>
-    <p class="text-[0.7rem] font-semibold uppercase tracking-[0.18em] text-brand-400 mb-2">Newsletter</p>
-    <p class="font-display font-semibold text-bone-50 text-[1.15rem] leading-snug mb-4">Neue Artikel und was ich gerade in Projekten sehe. Direkt ins Postfach.</p>
-    <form action={action} method="post" class="flex flex-col sm:flex-row gap-3" data-newsletter-form>
-      <label for={`${id}-email`} class="sr-only">E-Mail-Adresse</label>
-      <input
-        id={`${id}-email`}
-        type="email"
-        name="email"
-        placeholder="deine@mail.de"
-        required
-        autocomplete="email"
-        class="flex-1 px-4 py-3 bg-ink-900 border border-bone-50/10 rounded-full text-sm text-bone-50 placeholder:text-bone-600 focus:outline-none focus:border-brand-400 transition-colors"
-      />
-      <button type="submit" class="px-5 py-3 bg-brand-600 text-white hover:bg-brand-700 font-semibold rounded-full transition-colors text-sm whitespace-nowrap disabled:opacity-50">
-        Eintragen
-      </button>
-    </form>
-    <p data-newsletter-status class="sr-only" role="status" aria-live="polite"></p>
-    <p class="text-xs text-bone-600 mt-3">
-      Kein Spam, kein Tracking, Abmeldung mit einem Klick.
-      <a href="/datenschutz#newsletter" class="text-bone-400 hover:text-bone-200 transition-colors underline underline-offset-2">Datenschutz</a>
-    </p>
-  </div>
+  <Tile variant="tonal" class={className} data-newsletter-root={id}>
+    <div class="grid gap-[18px]">
+      <div>
+        <span class="eyebrow !text-brand-700">Newsletter</span>
+        <p class="h3 display">Neue Artikel und was ich gerade in Projekten sehe. Direkt ins Postfach.</p>
+      </div>
+      <div>
+        <form action={action} method="post" class="flex flex-col sm:flex-row gap-2.5" data-newsletter-form>
+          <label for={`${id}-email`} class="sr-only">E-Mail-Adresse</label>
+          <input class="input" id={`${id}-email`} type="email" name="email" placeholder="deine@mail.de" autocomplete="email" required />
+          <button class="btn btn-primary min-h-[52px] text-base flex-none" type="submit">Eintragen</button>
+        </form>
+        <p class="form-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+        <p class="form-note">Kein Spam, kein Tracking, Abmeldung mit einem Klick. <a href={privacy}>Datenschutz</a></p>
+      </div>
+    </div>
+  </Tile>
 ) : (
-  <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-center" data-newsletter-root={id}>
-    <div class="lg:col-span-7">
-      <p class="text-brand-400 text-[0.75rem] font-semibold uppercase tracking-[0.2em] mb-5">Newsletter</p>
-      <h2 class="font-display font-bold text-bone-50 text-[2.2rem] sm:text-[2.9rem] leading-[1.02] tracking-tight mb-5" style="text-wrap: balance;">
-        Was bei KI im Mittelstand gerade wirklich funktioniert.
-      </h2>
-      <p class="text-bone-400 text-[1.05rem] leading-relaxed max-w-xl">
-        Keine Tool-Listen, kein Hype. Neue Artikel und das, was ich in Projekten sehe, kurz aufgeschrieben. Kein Spam, kein Tracking, Abmeldung mit einem Klick.
-      </p>
+  <Tile variant="tonal" size="lg" class={className} data-newsletter-root={id}>
+    <div class="grid gap-7 items-center min-[900px]:grid-cols-[7fr_5fr] min-[900px]:gap-14">
+      <div>
+        <span class="eyebrow !text-brand-700">Newsletter</span>
+        <h2 id={headingId} class="h2 mb-3.5">Was bei KI im Mittelstand gerade wirklich funktioniert.</h2>
+        <p class="max-w-[36em] text-tonal-blue-900/85">
+          Neue Artikel und das, was ich in Projekten sehe, kurz aufgeschrieben. Kein Spam, kein Tracking, Abmeldung mit einem Klick.
+        </p>
+      </div>
+      <div>
+        <form action={action} method="post" class="flex flex-col gap-2.5" data-newsletter-form>
+          <label for={`${id}-email`} class="sr-only">E-Mail-Adresse</label>
+          <input class="input" id={`${id}-email`} type="email" name="email" placeholder="deine@mail.de" autocomplete="email" required />
+          <button class="btn btn-primary min-h-[52px] text-base" type="submit">Eintragen</button>
+        </form>
+        <p class="form-status" data-newsletter-status role="status" aria-live="polite" hidden></p>
+        <p class="form-note">Mit der Anmeldung stimmst du dem Empfang zu. <a href={privacy}>Datenschutz</a></p>
+      </div>
     </div>
-    <div class="lg:col-span-5">
-      <form action={action} method="post" class="flex flex-col gap-3" data-newsletter-form>
-        <label for={`${id}-email`} class="sr-only">E-Mail-Adresse</label>
-        <input
-          id={`${id}-email`}
-          type="email"
-          name="email"
-          placeholder="deine@mail.de"
-          required
-          autocomplete="email"
-          class="w-full px-5 py-4 bg-ink-800 border border-bone-50/10 rounded-full text-base text-bone-50 placeholder:text-bone-600 focus:outline-none focus:border-brand-400 transition-colors"
-        />
-        <button type="submit" class="w-full px-5 py-4 bg-brand-600 text-white hover:bg-brand-700 font-semibold rounded-full transition-colors text-base disabled:opacity-50">
-          Eintragen
-        </button>
-      </form>
-      <p data-newsletter-status class="sr-only" role="status" aria-live="polite"></p>
-      <p class="text-xs text-bone-600 mt-3">
-        Mit der Anmeldung stimmst du dem Empfang zu.
-        <a href="/datenschutz#newsletter" class="text-bone-400 hover:text-bone-200 transition-colors underline underline-offset-2">Datenschutz</a>
-      </p>
-    </div>
-  </div>
+  </Tile>
 )}
 
 <script>
   // Newsletter-Submit ohne Popup. Buttondown akzeptiert ein normales form-POST;
   // wir senden via fetch und zeigen eine Inline-Bestätigung.
-  document.querySelectorAll<HTMLFormElement>('form[data-newsletter-form]').forEach(form => {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
+  document.querySelectorAll<HTMLFormElement>('form[data-newsletter-form]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
       const root = form.closest('[data-newsletter-root]');
       const status = root?.querySelector<HTMLElement>('[data-newsletter-status]');
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
-      if (!status || !btn || !input) return;
+      if (!status || !btn) return;
 
       btn.disabled = true;
       btn.textContent = 'Wird gesendet…';
 
       try {
-        const fd = new FormData(form);
-        await fetch(form.action, { method: 'POST', body: fd, mode: 'no-cors' });
-        form.style.display = 'none';
-        status.classList.remove('sr-only');
-        status.className = 'mt-2 p-4 rounded-xl bg-brand-500/10 border border-brand-500/25 text-brand-800 text-sm';
+        await fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' });
+        form.hidden = true;
+        status.hidden = false;
         status.innerHTML = '<strong>Fast geschafft.</strong> Bestätige kurz die Anmeldung in der E-Mail, die gerade rausging.';
-      } catch {
+      } catch (err) {
+        console.warn('Newsletter-Anmeldung fehlgeschlagen:', err);
         btn.disabled = false;
         btn.textContent = 'Eintragen';
-        status.classList.remove('sr-only');
-        status.className = 'mt-2 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-sm';
+        status.hidden = false;
         status.textContent = 'Da ging etwas schief. Versuch es gleich nochmal.';
       }
     });

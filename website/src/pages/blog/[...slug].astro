@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
-import BlogLayout from '../../layouts/BlogLayout.astro';
+import BlogLayout from '@/layouts/BlogLayout.astro';
+import { readingMinutes } from '@/lib/format';
 
 export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft))
@@ -12,15 +13,17 @@ export async function getStaticPaths() {
       post,
       prevPost: posts[index + 1] ?? null,
       nextPost: posts[index - 1] ?? null,
+      total: posts.length,
     },
   }));
 }
 
-const { post, prevPost, nextPost } = Astro.props;
-const { Content } = await post.render();
+const { post, prevPost, nextPost, total } = Astro.props;
+const { Content, headings } = await post.render();
 
-const wordCount = post.body.split(/\s+/).length;
-const readingTime = Math.max(1, Math.ceil(wordCount / 200));
+const readingTime = readingMinutes(post.body);
+const toc = headings.filter(h => h.depth === 2).map(h => ({ slug: h.slug, text: h.text }));
+const toPager = (p: typeof prevPost) => (p ? { slug: p.slug, title: p.data.title, date: p.data.date } : null);
 ---
 
 <BlogLayout
@@ -29,9 +32,12 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
   date={post.data.date}
   tags={post.data.tags}
   category={post.data.category}
+  slug={post.slug}
   readingTime={readingTime}
-  prevPost={prevPost ? { slug: prevPost.slug, title: prevPost.data.title } : null}
-  nextPost={nextPost ? { slug: nextPost.slug, title: nextPost.data.title } : null}
+  toc={toc}
+  total={total}
+  prevPost={toPager(prevPost)}
+  nextPost={toPager(nextPost)}
 >
   <Content />
 </BlogLayout>

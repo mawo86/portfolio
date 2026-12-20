@@ -7,8 +7,8 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
   return rss({
-    title: 'Busche Cloud — Blog',
-    description: 'KI-Automatisierung, digitale Transformation und was davon wirklich funktioniert.',
+    title: 'Busche Cloud | Blog',
+    description: 'KI und Automatisierung aus der Praxis: was davon funktioniert und was nicht.',
     site: context.site!,
     items: posts.map(post => ({
       title: post.data.title,

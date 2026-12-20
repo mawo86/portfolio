@@ -1,16 +1,25 @@
 ---
-import Layout from '../../layouts/Layout.astro';
-import Header from '../../components/Header.astro';
-import Footer from '../../components/Footer.astro';
+import Layout from '@/layouts/Layout.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import NewsletterSignup from '@/components/NewsletterSignup.astro';
+import Tile from '@/components/Tile.astro';
+import Chip from '@/components/Chip.astro';
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/PostCard.astro';
+import MediaImage from '@/components/MediaImage.astro';
 import { getCollection } from 'astro:content';
-import NewsletterSignup from '../../components/NewsletterSignup.astro';
-import { chipKategorie } from '../../lib/tonal';
+import { kategorieTonal, tonalSolid } from '@/lib/tonal';
+import { formatDate, formatMonthYear } from '@/lib/format';
+import { articleImage } from '@/lib/media';
+
+const BASE = import.meta.env.BASE_URL;
 
 const allPosts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
-const featuredPost = allPosts[0];
-const remainingPosts = allPosts.slice(1);
+const [featuredPost, secondPost] = allPosts;
+const highlighted = allPosts.slice(0, 2);
 
 const CATEGORY_ORDER = [
   'Strategie',
@@ -22,406 +31,244 @@ const CATEGORY_ORDER = [
   'Datenschutz',
   'Erfahrungsbericht',
 ];
-const usedCategories = [...new Set(allPosts.map(p => p.data.category).filter(Boolean))];
-const categories = CATEGORY_ORDER.filter(c => usedCategories.includes(c));
+const countFor = (cat: string) => allPosts.filter(p => p.data.category === cat).length;
+const categories = CATEGORY_ORDER.filter(c => countFor(c) > 0).map(c => ({
+  name: c,
+  count: countFor(c),
+  dot: tonalSolid[kategorieTonal[c] ?? 'neutral'],
+}));
 
-function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('de-DE', { year: 'numeric', month: 'long', day: 'numeric' }).format(date);
-}
+const newest = allPosts[0]?.data.date;
+const oldest = allPosts[allPosts.length - 1]?.data.date;
+const restCount = allPosts.length - highlighted.length;
 ---
 
 <Layout
-  title="Blog — Busche Cloud"
-  description="Was bei KI im Mittelstand funktioniert und was nicht. Aus Projekten, nicht aus Pressemitteilungen. Von Marlon Busche."
+  title="Blog | Busche Cloud"
+  description="Was bei KI im Mittelstand funktioniert und was nicht, aus der Praxis. Von Marlon Busche."
 >
   <Header />
 
-  <main id="main" class="pt-36 lg:pt-44 pb-24">
-    <div class="max-w-5xl mx-auto px-6">
-
-      <!-- ═══ EDITORIAL HERO BLOCK ═══ -->
-      <div class="mb-10">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-10">
-          <div>
-            <p class="text-brand-400 text-[0.75rem] font-semibold uppercase tracking-[0.2em] mb-5">Blog</p>
-            <h1 class="font-display font-bold text-bone-50 text-[3rem] sm:text-[4.2rem] leading-[0.96] tracking-tightest">
-              Aus der Praxis.
-            </h1>
-          </div>
-          <p class="text-bone-400 text-base leading-relaxed max-w-sm sm:text-right">
-            Was bei KI im Mittelstand funktioniert und was nicht. Aus Projekten, nicht aus Pressemitteilungen.
-          </p>
+  <main id="main">
+    <section class="section-first" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="bento">
+          <Tile size="lg" class="lg:col-span-8">
+            <span class="eyebrow">Blog</span>
+            <h1 id="blog-title" class="h1 mb-5">Aus der Praxis.</h1>
+            <p class="lead muted !text-bone-400">Was bei KI im Mittelstand funktioniert und was nicht, aus der Praxis.</p>
+            <div class="relative mt-8 max-w-[560px]" role="search">
+              <Icon name="search" class="absolute left-[18px] top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-bone-600 pointer-events-none" />
+              <label class="sr-only" for="blog-search">Blog durchsuchen</label>
+              <input class="input pl-12" id="blog-search" type="search" placeholder="Blog durchsuchen…" autocomplete="off" />
+            </div>
+          </Tile>
+          <Tile variant="white" class="hidden md:flex flex-col justify-between gap-6 lg:col-span-4">
+            <div>
+              <span class="label">Archiv</span>
+              <p class="text-sm muted mt-2">Alle Artikel, neueste zuerst. Filtern nach Thema oder suchen.</p>
+            </div>
+            <dl class="stats-grid">
+              <div><dt>Artikel</dt><dd>{allPosts.length}</dd></div>
+              <div><dt>Themen</dt><dd>{categories.length}</dd></div>
+              {oldest && <div><dt>Seit</dt><dd><small>{formatMonthYear(oldest)}</small></dd></div>}
+              {newest && <div><dt>Zuletzt</dt><dd><small>{formatMonthYear(newest)}</small></dd></div>}
+            </dl>
+            <a class="link-arrow" href={`${BASE}rss.xml`}>RSS-Feed <Icon name="arrow" /></a>
+          </Tile>
         </div>
 
-        <!-- Search -->
-        <div class="pt-6 border-t border-bone-50/10">
-          <label for="blog-search" class="sr-only">Blog durchsuchen</label>
-          <div class="relative">
-            <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-            <input
-              id="blog-search"
-              type="search"
-              placeholder="Blog durchsuchen…"
-              autocomplete="off"
-              class="w-full pl-10 pr-4 py-3 bg-ink-800 border border-bone-50/10 rounded-full text-sm text-bone-50 placeholder:text-bone-600 focus:outline-none focus:border-brand-400 transition-colors"
-            />
+        <!-- Suchergebnisse (Pagefind) -->
+        <div id="search-results" class="mt-[var(--gap)]" aria-live="polite" hidden>
+          <div class="flex items-baseline justify-between gap-4 px-1 pt-1.5 pb-3.5">
+            <h2 class="display text-[1.3rem] tracking-[-0.015em]">Suchergebnisse</h2>
+            <span id="search-count" class="font-mono text-[0.8rem] text-bone-600"></span>
           </div>
-          <div id="blog-search-results" class="mt-4 hidden"></div>
+          <div id="search-list" class="grid gap-[var(--gap)] md:grid-cols-2"></div>
         </div>
 
-        <!-- Category Navigation -->
-        <div id="category-nav" class="flex flex-wrap items-center gap-2 pt-6">
-          <span class="text-xs text-gray-600 uppercase tracking-widest font-medium mr-1">Themen</span>
-          <button
-            data-filter="all"
-            class="cat-btn active px-3 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-brand-100 text-brand-900 border border-brand-600"
-          >
-            Alle
-          </button>
-          {categories.map(cat => (
-            <button
-              data-filter={cat}
-              class="cat-btn px-3 py-1 text-xs font-semibold rounded-full transition-all duration-200 bg-bone-50/5 text-gray-400 border border-bone-50/10 hover:border-brand-400/60 hover:text-brand-300"
-            >
-              {cat}
-            </button>
-          ))}
+        <div data-browse>
+          {featuredPost && (
+            <div id="featured" class="bento mt-[var(--gap)]">
+              <Tile href={`${BASE}blog/${featuredPost.slug}`} class="lg:col-span-8">
+                <div class="grid gap-6 flex-1 min-[900px]:grid-cols-[5fr_6fr] min-[900px]:gap-8 min-[900px]:items-stretch">
+                  <MediaImage {...articleImage(featuredPost.slug)} class="min-h-[220px]" />
+                  <div class="flex flex-col">
+                    <div class="tile__meta mb-4"><span class="label !text-brand-600">Neuester Beitrag</span><Chip label={featuredPost.data.category} /></div>
+                    <h2 class="h3-lg tile__title">{featuredPost.data.title}</h2>
+                    <p class="muted mt-3.5 text-[1.02rem] leading-relaxed">{featuredPost.data.description}</p>
+                    <div class="tile__foot"><time datetime={featuredPost.data.date.toISOString()}>{formatDate(featuredPost.data.date)}</time><Icon name="arrow" /></div>
+                  </div>
+                </div>
+              </Tile>
+              {secondPost && <PostCard post={secondPost} class="lg:col-span-4" />}
+            </div>
+          )}
+
+          <div class="grid gap-[var(--gap)] mt-[var(--gap)] lg:grid-cols-[minmax(0,3fr)_minmax(0,9fr)] lg:items-start">
+            <aside class="filters reveal min-w-0" aria-label="Nach Thema filtern">
+              <span class="label px-2 pt-1 pb-3">Themen</span>
+              <div class="filters__list">
+                <button class="filter" type="button" data-filter="all" aria-pressed="true"><span class="dot bg-solid-blue"></span>Alle<span class="filter__count">{allPosts.length}</span></button>
+                {categories.map(c => (
+                  <button class="filter" type="button" data-filter={c.name} aria-pressed="false"><span class={`dot ${c.dot}`}></span>{c.name}<span class="filter__count">{c.count}</span></button>
+                ))}
+              </div>
+            </aside>
+            <div class="min-w-0">
+              <div class="flex items-baseline justify-between gap-4 px-1 pt-1.5 pb-3.5">
+                <h2 id="archive-title" class="display text-[1.3rem] tracking-[-0.015em]">Weitere Artikel</h2>
+                <span id="archive-count" class="font-mono text-[0.8rem] text-bone-600">{restCount} Artikel</span>
+              </div>
+              <div class="grid gap-[var(--gap)] md:grid-cols-2">
+                {allPosts.map((post, i) => (
+                  <PostCard
+                    post={post}
+                    data-cat={post.data.category}
+                    data-dup={i < highlighted.length ? '' : undefined}
+                    hidden={i < highlighted.length}
+                  />
+                ))}
+              </div>
+              {allPosts.length === 0 && <p class="muted px-1">Noch keine Artikel veröffentlicht.</p>}
+            </div>
+          </div>
         </div>
       </div>
-      <div class="border-b border-bone-50/10 mb-12"></div>
+    </section>
 
-      <!-- ═══ EMPTY STATE ═══ -->
-      {allPosts.length === 0 && (
-        <div class="text-center py-24">
-          <p class="text-gray-500 text-lg">Noch keine Artikel veröffentlicht.</p>
-          <p class="text-gray-600 text-sm mt-2">Schau bald wieder vorbei.</p>
-        </div>
-      )}
-
-      <!-- ═══ FEATURED ARTICLE ═══ -->
-      {featuredPost && (
-        <article
-          data-article
-          data-category={featuredPost.data.category}
-          data-index="0"
-          class="mb-14 group"
-        >
-          <a href={`${import.meta.env.BASE_URL}blog/${featuredPost.slug}`} class="block">
-            <div class="flex flex-wrap items-center gap-3 mb-5">
-              <span class="text-xs font-bold uppercase tracking-[0.18em] text-brand-400">Neuester Beitrag</span>
-              <span class="w-12 h-px bg-brand-500/40"></span>
-              <span class={chipKategorie(featuredPost.data.category)}>
-                {featuredPost.data.category}
-              </span>
-            </div>
-
-            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-bone-50 leading-[1.05] tracking-tight mb-5 group-hover:text-brand-300 transition-colors duration-200" style="text-wrap: balance;">
-              {featuredPost.data.title}
-            </h2>
-
-            <p class="text-gray-400 text-lg leading-relaxed max-w-3xl mb-6">
-              {featuredPost.data.description}
-            </p>
-
-            <div class="flex items-center gap-4">
-              <span class="text-sm text-gray-600">{formatDate(featuredPost.data.date)}</span>
-              <span class="flex items-center gap-1.5 text-sm font-semibold text-brand-400 group-hover:gap-2.5 transition-all duration-200">
-                Artikel lesen
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </div>
-          </a>
-        </article>
-      )}
-
-      <!-- ═══ REMAINING ARTICLES GRID ═══ -->
-      {remainingPosts.length > 0 && (
-        <div>
-          <div class="border-t-2 border-bone-50/15 mb-10">
-            <span id="section-label" class="inline-block bg-bone-50/10 text-gray-400 text-xs font-bold uppercase tracking-[0.18em] px-3 py-1.5 -mt-px">
-              Weitere Artikel
-            </span>
-          </div>
-
-          <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-0">
-            {remainingPosts.map((post, index) => {
-              const isLeftColumn = index % 2 === 0;
-              return (
-                <article
-                  data-article
-                  data-category={post.data.category}
-                  data-index={index + 1}
-                  class={`group py-8 border-b border-bone-50/10 ${isLeftColumn ? 'md:pr-10 md:border-r md:border-r-bone-50/10' : 'md:pl-10'}`}
-                >
-                  <a href={`${import.meta.env.BASE_URL}blog/${post.slug}`} class="block">
-                    <span class={`mb-3 ${chipKategorie(post.data.category)}`}>
-                      {post.data.category}
-                    </span>
-                    <h2 class="font-display font-semibold text-[1.35rem] text-bone-50 leading-snug tracking-tight mb-3 group-hover:text-brand-300 transition-colors duration-200">
-                      {post.data.title}
-                    </h2>
-                    <p class="text-gray-500 text-sm leading-relaxed line-clamp-2 mb-4">
-                      {post.data.description}
-                    </p>
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs text-gray-600">{formatDate(post.data.date)}</span>
-                      <svg class="w-4 h-4 text-gray-600 group-hover:text-brand-400 group-hover:translate-x-0.5 transition-all duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-                  </a>
-                </article>
-              );
-            })}
-          </div>
-
-          <!-- ═══ PAGINATION ═══ -->
-          <div id="pagination" class="mt-12 flex items-center justify-between">
-            <button
-              id="prev-page"
-              class="hidden items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-400 border border-bone-50/10 rounded-lg hover:border-brand-500/40 hover:text-brand-300 transition-all disabled:opacity-30 disabled:pointer-events-none"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-              </svg>
-              Neuere Artikel
-            </button>
-            <div id="page-info" class="text-xs text-gray-600 font-medium tracking-wider uppercase"></div>
-            <button
-              id="next-page"
-              class="hidden items-center gap-2 px-4 py-2 text-sm font-semibold text-gray-400 border border-bone-50/10 rounded-lg hover:border-brand-500/40 hover:text-brand-300 transition-all disabled:opacity-30 disabled:pointer-events-none"
-            >
-              Ältere Artikel
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      )}
-
-      <!-- ═══ NEWSLETTER CTA ═══ -->
-      <div class="mt-24 border-t border-bone-50/10 pt-16">
-        <NewsletterSignup />
+    <section id="newsletter" class="section" aria-labelledby="nl-heading">
+      <div class="wrap">
+        <NewsletterSignup headingId="nl-heading" />
       </div>
-
-    </div>
+    </section>
   </main>
 
   <Footer />
 </Layout>
 
 <script>
-  const ARTICLES_PER_PAGE = 8;
-
-  const catButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const articles = Array.from(document.querySelectorAll<HTMLElement>('[data-article]'));
-  const featuredArticle = articles[0];
-  const gridArticles = articles.slice(1);
-
-  const prevBtn = document.getElementById('prev-page') as HTMLButtonElement;
-  const nextBtn = document.getElementById('next-page') as HTMLButtonElement;
-  const pageInfo = document.getElementById('page-info');
-  const sectionLabel = document.getElementById('section-label');
+  // Themenfilter und Pagefind-Suche. Ohne JS sind alle Artikel sichtbar (außer den Dubletten der Hervorhebung).
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-cat]'));
+  const featured = document.getElementById('featured');
+  const title = document.getElementById('archive-title');
+  const count = document.getElementById('archive-count');
+  const browse = document.querySelector<HTMLElement>('[data-browse]');
 
   let currentFilter = 'all';
-  let currentPage = 0;
 
-  function getFilteredGrid(): HTMLElement[] {
-    if (currentFilter === 'all') return gridArticles;
-    return gridArticles.filter(a => a.dataset.category === currentFilter);
-  }
-
-  function getFilteredFeatured(): boolean {
-    if (currentFilter === 'all') return true;
-    return featuredArticle?.dataset.category === currentFilter;
-  }
-
-  function render() {
-    const filtered = getFilteredGrid();
-    const showFeatured = getFilteredFeatured();
-    const isPaginated = currentFilter === 'all';
-
-    // Featured article
-    if (featuredArticle) {
-      featuredArticle.style.display = showFeatured ? '' : 'none';
-    }
-
-    // Section label
-    if (sectionLabel) {
-      if (currentFilter !== 'all') {
-        sectionLabel.textContent = currentFilter;
-      } else {
-        sectionLabel.textContent = 'Weitere Artikel';
+  function applyFilter(filter: string) {
+    currentFilter = filter;
+    let n = 0;
+    filters.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
+    cards.forEach((card) => {
+      const show = filter === 'all' ? !card.hasAttribute('data-dup') : card.dataset.cat === filter;
+      card.hidden = !show;
+      if (show) {
+        n += 1;
+        card.classList.add('is-in');
       }
-    }
-
-    if (isPaginated) {
-      // Paginated mode: show ARTICLES_PER_PAGE at a time
-      const totalPages = Math.ceil(filtered.length / ARTICLES_PER_PAGE);
-      const start = currentPage * ARTICLES_PER_PAGE;
-      const end = start + ARTICLES_PER_PAGE;
-
-      gridArticles.forEach(a => { a.style.display = 'none'; });
-      filtered.slice(start, end).forEach(a => { a.style.display = ''; });
-
-      // Fix grid alignment (left column always has right border)
-      const visible = filtered.slice(start, end);
-      visible.forEach((a, i) => {
-        a.classList.toggle('md:pr-10', i % 2 === 0);
-        a.classList.toggle('md:border-r', i % 2 === 0);
-        a.classList.toggle('md:border-r-bone-50/10', i % 2 === 0);
-        a.classList.toggle('md:pl-10', i % 2 !== 0);
-      });
-
-      // Pagination controls
-      if (totalPages > 1) {
-        prevBtn.classList.toggle('hidden', currentPage === 0);
-        prevBtn.classList.toggle('inline-flex', currentPage > 0);
-        nextBtn.classList.toggle('hidden', currentPage >= totalPages - 1);
-        nextBtn.classList.toggle('inline-flex', currentPage < totalPages - 1);
-        if (pageInfo) pageInfo.textContent = `Seite ${currentPage + 1} von ${totalPages}`;
-      } else {
-        prevBtn.classList.add('hidden');
-        nextBtn.classList.add('hidden');
-        if (pageInfo) pageInfo.textContent = '';
-      }
-    } else {
-      // Category filter mode: show all matching articles, no pagination
-      gridArticles.forEach(a => {
-        a.style.display = a.dataset.category === currentFilter ? '' : 'none';
-      });
-
-      // Fix grid alignment for filtered results
-      const visible = gridArticles.filter(a => a.dataset.category === currentFilter);
-      visible.forEach((a, i) => {
-        a.classList.toggle('md:pr-10', i % 2 === 0);
-        a.classList.toggle('md:border-r', i % 2 === 0);
-        a.classList.toggle('md:border-r-bone-50/10', i % 2 === 0);
-        a.classList.toggle('md:pl-10', i % 2 !== 0);
-      });
-
-      prevBtn.classList.add('hidden');
-      nextBtn.classList.add('hidden');
-      if (pageInfo) pageInfo.textContent = '';
-    }
-  }
-
-  // Category buttons
-  catButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      currentFilter = btn.dataset.filter ?? 'all';
-      currentPage = 0;
-
-      catButtons.forEach(b => {
-        b.classList.remove('active', 'bg-brand-100', 'text-brand-900', 'border-brand-600');
-        b.classList.add('bg-bone-50/5', 'text-gray-400', 'border', 'border-bone-50/10');
-      });
-      btn.classList.add('active', 'bg-brand-100', 'text-brand-900', 'border-brand-600');
-      btn.classList.remove('bg-bone-50/5', 'text-gray-400', 'border', 'border-bone-50/10');
-
-      render();
     });
-  });
+    if (featured) featured.hidden = filter !== 'all';
+    if (title) title.textContent = filter === 'all' ? 'Weitere Artikel' : filter;
+    if (count) count.textContent = `${n} Artikel`;
+  }
 
-  // Pagination buttons
-  prevBtn?.addEventListener('click', () => {
-    if (currentPage > 0) {
-      currentPage--;
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  filters.forEach((btn) => btn.addEventListener('click', () => applyFilter(btn.dataset.filter ?? 'all')));
+
+  // Pagefind: Index existiert nur nach dem Full-Build (npm run build). Im Dev-Server nur eine Warnung.
+  interface PagefindResultData {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  }
+  interface PagefindModule {
+    init: () => Promise<void>;
+    search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResultData> }[] }>;
+  }
+
+  const input = document.getElementById('blog-search') as HTMLInputElement | null;
+  const resultsBox = document.getElementById('search-results');
+  const resultsList = document.getElementById('search-list');
+  const resultsCount = document.getElementById('search-count');
+
+  let pagefind: PagefindModule | null = null;
+  let pagefindFailed = false;
+
+  async function loadPagefind(): Promise<PagefindModule | null> {
+    if (pagefind || pagefindFailed) return pagefind;
+    try {
+      const url = '/pagefind/pagefind.js';
+      const mod: PagefindModule = await import(/* @vite-ignore */ url);
+      await mod.init();
+      pagefind = mod;
+    } catch (err) {
+      pagefindFailed = true;
+      console.warn('Pagefind nicht verfügbar (Dev-Modus oder Build ohne Pagefind):', err);
     }
-  });
+    return pagefind;
+  }
 
-  nextBtn?.addEventListener('click', () => {
-    const filtered = getFilteredGrid();
-    const totalPages = Math.ceil(filtered.length / ARTICLES_PER_PAGE);
-    if (currentPage < totalPages - 1) {
-      currentPage++;
-      render();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+  function showBrowse(show: boolean) {
+    if (browse) browse.hidden = !show;
+    if (resultsBox) resultsBox.hidden = show;
+  }
+
+  function renderResults(query: string, results: PagefindResultData[] | null) {
+    if (!resultsList || !resultsCount) return;
+    resultsList.replaceChildren();
+    if (results === null) {
+      resultsCount.textContent = '';
+      const p = document.createElement('p');
+      p.className = 'muted px-1';
+      p.textContent = 'Suche aktuell nicht verfügbar.';
+      resultsList.append(p);
+      return;
     }
-  });
-
-  // Initial render
-  render();
-</script>
-
-<!-- Pagefind Search (Static, läuft komplett im Browser) -->
-<script>
-  const searchInput = document.getElementById('blog-search') as HTMLInputElement | null;
-  const resultsBox = document.getElementById('blog-search-results');
-  const articleGrid = document.querySelectorAll<HTMLElement>('[data-article]');
-  const featured = document.querySelector<HTMLElement>('article[data-article]:first-of-type');
-  const categoryNav = document.getElementById('category-nav');
-
-  if (searchInput && resultsBox) {
-    let pagefind: any = null;
-
-    async function loadPagefind() {
-      if (pagefind) return pagefind;
-      try {
-        const url = '/pagefind/pagefind.js';
-        // @ts-ignore — Index wird erst nach astro build via pagefind CLI generiert
-        pagefind = await import(/* @vite-ignore */ /* webpackIgnore: true */ url);
-        await pagefind.init();
-      } catch (err) {
-        console.warn('Pagefind nicht verfügbar (Dev-Modus oder build ohne pagefind):', err);
-      }
-      return pagefind;
+    resultsCount.textContent = `${results.length} Treffer`;
+    if (results.length === 0) {
+      const p = document.createElement('p');
+      p.className = 'muted px-1';
+      p.textContent = `Keine Treffer für „${query}“.`;
+      resultsList.append(p);
+      return;
     }
+    results.forEach((r) => {
+      const a = document.createElement('a');
+      a.className = 'tile tile-white tile-sm search-hit';
+      a.href = r.url;
+      const h = document.createElement('h3');
+      h.className = 'h3 tile__title text-[1.12rem]';
+      h.textContent = r.meta.title ?? r.url;
+      const p = document.createElement('p');
+      p.className = 'muted mt-2 text-[0.9rem] leading-[1.55]';
+      p.innerHTML = r.excerpt; // Pagefind liefert den Auszug escaped, nur <mark> ist HTML
+      a.append(h, p);
+      resultsList.append(a);
+    });
+  }
 
-    let debounceTimer: ReturnType<typeof setTimeout>;
-    searchInput.addEventListener('input', async () => {
-      clearTimeout(debounceTimer);
-      const query = searchInput.value.trim();
-
-      if (!query) {
-        resultsBox.classList.add('hidden');
-        articleGrid.forEach(el => el.style.display = '');
-        featured && (featured.style.display = '');
-        categoryNav && (categoryNav.style.display = '');
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  input?.addEventListener('input', () => {
+    clearTimeout(timer);
+    const query = input.value.trim();
+    if (!query) {
+      showBrowse(true);
+      applyFilter(currentFilter);
+      return;
+    }
+    timer = setTimeout(async () => {
+      const pf = await loadPagefind();
+      if (input.value.trim() !== query) return;
+      showBrowse(false);
+      if (!pf) {
+        renderResults(query, null);
         return;
       }
-
-      debounceTimer = setTimeout(async () => {
-        const pf = await loadPagefind();
-        if (!pf) {
-          resultsBox.classList.remove('hidden');
-          resultsBox.innerHTML = '<p class="text-gray-500 text-sm">Suche aktuell nicht verfügbar.</p>';
-          return;
-        }
-
-        const search = await pf.search(query);
-        const results = await Promise.all(search.results.slice(0, 8).map((r: any) => r.data()));
-
-        // Restliche Inhalte verstecken
-        articleGrid.forEach(el => el.style.display = 'none');
-        featured && (featured.style.display = 'none');
-        categoryNav && (categoryNav.style.display = 'none');
-        resultsBox.classList.remove('hidden');
-
-        if (results.length === 0) {
-          resultsBox.innerHTML = `<p class="text-gray-400 text-sm py-4">Keine Treffer für „${query}".</p>`;
-          return;
-        }
-
-        resultsBox.innerHTML = `
-          <p class="text-xs text-gray-500 uppercase tracking-wider mb-3">${results.length} Treffer</p>
-          <div class="space-y-3">
-            ${results.map((r: any) => `
-              <a href="${r.url}" class="block p-5 bg-bone-50/3 hover:bg-bone-50/5 border border-bone-50/8 hover:border-brand-500/30 rounded-xl transition-all">
-                <h3 class="text-base font-bold text-bone-50 mb-1.5 leading-snug">${r.meta?.title ?? r.url}</h3>
-                <p class="text-gray-400 text-sm leading-relaxed">${r.excerpt}</p>
-              </a>
-            `).join('')}
-          </div>
-        `;
-      }, 200);
-    });
-  }
+      const search = await pf.search(query);
+      const data = await Promise.all(search.results.slice(0, 10).map((r) => r.data()));
+      if (input.value.trim() === query) renderResults(query, data);
+    }, 200);
+  });
 </script>
