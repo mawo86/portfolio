@@ -79,4 +79,4 @@ Genau dieser Abgleich, den SAP Dreiwegeabgleich nennt, ist bei allen vier Wegen 
 
 ## Dein nächster Schritt
 
-Zähl eine Woche lang, wie viele Rechnungen als E-Rechnung, als PDF und als Scan kommen. Diese drei Zahlen entscheiden, welcher Weg bei euch die Hauptlast trägt. Was KI in der Buchhaltung darüber hinaus kann und wo sie aufhört, beschreibt [KI in der Buchhaltung](/blog/ki-in-der-buchhaltung).
+Zähl eine Woche lang, wie viele Rechnungen als E-Rechnung, als PDF und als Scan kommen. Diese drei Zahlen entscheiden, welcher Weg bei euch die Hauptlast trägt. Im [Rechnungseingangs-Check](/rechnungseingang-check) trägst du sie ein und bekommst den passenden Weg. Warum der XML-Parser dabei ab 2028 mehr Gewicht bekommt, steht in [Warum dein Rechnungseingang ab 2028 weniger KI braucht](/blog/rechnungseingang-2028-weniger-ki). Was KI in der Buchhaltung darüber hinaus kann und wo sie aufhört, beschreibt [KI in der Buchhaltung](/blog/ki-in-der-buchhaltung).
