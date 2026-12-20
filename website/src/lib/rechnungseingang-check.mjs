@@ -116,15 +116,15 @@ export function bewerte(eingaben) {
     wegKuerzel = 'ohne-programm';
     hauptweg = 'Buchhaltungsprogramm oder DATEV Unternehmen online mit deiner Kanzlei';
     begruendung =
-      'E-Rechnungen musst du seit 2025 empfangen können. Ein Ordner reicht dafür nicht. ' +
+      'E-Rechnungen musst du seit 2025 empfangen können. Dafür brauchst du etwas, das XML-Dateien annimmt und ablegt. ' +
       'Ein Programm liest XML direkt und bringt eine Belegerkennung für PDFs mit. Ein eigenes KI-Projekt brauchst du nicht.';
     wegSchritt = 'Such dir mit deiner Kanzlei ein Buchhaltungsprogramm oder DATEV Unternehmen online aus.';
   } else if (system === 'programm' || system === 'datev') {
     wegKuerzel = system === 'datev' ? 'kanzlei' : 'programm';
     hauptweg = 'Dein Programm reicht';
     begruendung =
-      'Es empfängt E-Rechnungen und bringt eine Belegerkennung für PDFs mit. Kläre mit deiner Kanzlei, wie die Belege dorthin kommen.';
-    wegSchritt = 'Kläre mit deiner Kanzlei, falls du eine hast, wie die Belege zu ihr kommen.';
+      'Es empfängt E-Rechnungen und bringt eine Belegerkennung für PDFs mit. Klär mit deiner Kanzlei, falls du eine hast, wie die Belege zu ihr kommen.';
+    wegSchritt = 'Klär mit deiner Kanzlei, falls du eine hast, wie die Belege zu ihr kommen.';
   } else if (nonXml === 0) {
     wegKuerzel = 'erp-parser';
     hauptweg = 'Parser reicht';
@@ -139,10 +139,10 @@ export function bewerte(eingaben) {
       ? 'Parser zuerst, Dokumenten-KI für Standard-PDFs, Sprachmodell für Sonderfälle'
       : 'Parser zuerst, Sprachmodell für den Rest';
     begruendung =
-      'Erst prüfen, ob eine E-Rechnung vorliegt, und die mit einem Parser lesen. ' +
+      'Prüf zuerst, ob eine E-Rechnung vorliegt. Lies sie dann mit einem Parser. ' +
       (mitDokumentenKi
-        ? 'Bei diesem Volumen lohnt sich für Standard-PDFs eine Dokumenten-KI, ein Sprachmodell fängt die Sonderfälle auf.'
-        : 'Alles andere liest ein Sprachmodell, bei diesem Volumen reicht das.');
+        ? 'Bei diesem Volumen lohnt sich für Standard-PDFs eine Dokumenten-KI. Ein Sprachmodell fängt die Sonderfälle auf.'
+        : 'Alles andere liest ein Sprachmodell. Bei diesem Volumen reicht das.');
     erklaerung =
       'Dokumenten-KI heißt: ein Dienst mit vortrainierten Rechnungsmodellen, der Standardlayouts liest. ' +
       'Ein Sprachmodell versteht auch Sonderfälle und Fotos, kostet pro Seite aber mehr.';
@@ -156,7 +156,7 @@ export function bewerte(eingaben) {
   const zusaetze = [];
   if (bestellbezug === 'meiste') {
     zusaetze.push(
-      'Dein größter Hebel ist der Abgleich mit Bestellung und Lieferschein: falsche Preise, Mengen, doppelte Rechnungen. ' +
+      'Am meisten bringt der Abgleich mit Bestellung und Lieferschein. Er fängt falsche Preise und doppelte Rechnungen ab. ' +
         (system === 'keins'
           ? 'Achte bei der Wahl deines Programms darauf, dass es das kann. '
           : 'Prüf, ob dein Programm das kann. ') +
@@ -165,13 +165,13 @@ export function bewerte(eingaben) {
   } else if (bestellbezug === 'haelfte') {
     zusaetze.push(
       'Bei etwa der Hälfte deiner Rechnungen gibt es eine Bestellung oder einen Lieferschein. ' +
-        (system === 'keins' ? 'Achte bei der Wahl deines Programms auf den Abgleich, ' : 'Prüf, ob dein Programm den Abgleich kann, ') +
-        'er fängt falsche Preise, Mengen und doppelte Rechnungen ab.'
+        (system === 'keins' ? 'Achte bei der Wahl deines Programms auf den Abgleich. ' : 'Prüf, ob dein Programm den Abgleich kann. ') +
+        'Er fängt falsche Preise und doppelte Rechnungen ab.'
     );
   }
   if (freigabe && system !== 'erp') {
     zusaetze.push(
-      'Für Freigaben durch mehrere Personen brauchst du einen Freigabe-Ablauf, etwa in DATEV oder einer Suite wie Candis.'
+      'Für Freigaben durch mehrere Personen brauchst du einen Freigabe-Ablauf, etwa in DATEV oder einem Programm wie Candis.'
     );
   }
   if (klein) {
@@ -196,8 +196,7 @@ export function bewerte(eingaben) {
   } else if (umsatz === 'unbekannt') {
     ausgang.push(
       'Ab 1.1.2027 musst du Firmen im Inland E-Rechnungen schicken, wenn dein Gesamtumsatz 2026 über 800.000 € lag.',
-      '2027 darfst du noch PDF oder Papier schicken, wenn er bis 800.000 € lag, ab 2028 nicht mehr.',
-      'Maßgeblich ist der Gesamtumsatz 2026.'
+      '2027 darfst du noch PDF oder Papier schicken, wenn er bis 800.000 € lag, ab 2028 nicht mehr.'
     );
   }
   if (ausgang.length && umsatz !== 'klein') ausgang.push(AUSNAHME_250);

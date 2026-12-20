@@ -7,9 +7,9 @@ draft: true
 category: "Automatisierung"
 ---
 
-Am 1. Januar 2027 endet für Firmen mit mehr als 800.000 € Umsatz die Übergangszeit beim Ausstellen von E-Rechnungen. Ein Jahr später gilt die Pflicht grundsätzlich für alle Unternehmen im Inland.
+Am 1. Januar 2027 endet für Firmen mit mehr als 800.000 € Umsatz die Übergangszeit beim Ausstellen von E-Rechnungen. Ein Jahr später gilt die Pflicht für fast alle Unternehmen im Inland. Kleinunternehmer sind unter anderem ausgenommen.
 
-Meine These: Für diese Rechnungen reicht zum Lesen ein Parser. KI bleibt für die Ausnahmen und wandert vom Lesen zum Prüfen. Im [Vergleich der vier Wege vom September](/blog/rechnungseingang-technik-vergleich) war der XML-Parser der Weg, der nichts kostet. Ab 2028 trägt er die Hauptlast.
+Meine These: Für diese Rechnungen reicht zum Lesen ein Parser. KI bleibt für die Ausnahmen und wandert vom Lesen zum Prüfen. Im [Vergleich der vier Wege vom September](/blog/rechnungseingang-technik-vergleich) war der XML-Parser der Weg, der kaum etwas kostet. Ab 2028 trägt er die Hauptlast.
 
 <figure>
   <img src="https://images.unsplash.com/photo-1649209979970-f01d950cc5ed?auto=format&fit=crop&w=1200&q=80" alt="Taschenrechner, Stift und lose Belege auf einem Holztisch" />
@@ -37,8 +37,6 @@ Damit trägt Weg 1 aus dem Septemberartikel künftig die Hauptlast. Ein Parser l
 
 Ein paar Regeln braucht auch der Parser. Er prüft, ob die Pflichtfelder gefüllt sind, ob die Positionen die Summe ergeben und ob der Lieferant im Stamm steht. Was er nicht zuordnen kann, landet auf einer Liste für die Buchhaltung. Das bleibt Handarbeit, aber es sind wenige Fälle.
 
-> Planst du heute ein KI-Projekt für die Rechnungserfassung, plan es als Übergang und steck das Budget in den Abgleich.
-
 ## Wo KI bleibt
 
 Nicht jede Rechnung wird eine E-Rechnung. Diese Fälle bleiben:
@@ -51,7 +49,7 @@ Nicht jede Rechnung wird eine E-Rechnung. Diese Fälle bleiben:
 
 **Privatpersonen und Sonderfälle.** Bei Rechnungen an Endverbraucher und bei steuerfreien Umsätzen nach § 4 Nr. 8 bis 29 UStG besteht keine Pflicht ([IHK München und Oberbayern](https://www.ihk.de/meo/recht-und-steuern/steuerrecht/umsatzsteuer/e-rechnung-ab-01-01-2025-6277246)).
 
-**Lieferscheine und Fotos.** Sie sind keine Rechnungen, spielen aber beim Abgleich eine Rolle und kommen meist nicht als XML.
+**Lieferscheine und Belegfotos.** Sie sind keine Rechnungen, spielen aber beim Abgleich eine Rolle und kommen meist nicht als XML.
 
 **Fehlerhafte E-Rechnungen.** Fehlt das XML oder ist es unlesbar, braucht der Workflow einen Plan B, und der liest das PDF mit einem Sprachmodell. Weicht das XML vom PDF ab, gilt der strukturierte Teil. Das klärst du mit dem Lieferanten.
 
@@ -81,15 +79,15 @@ Ein Beispiel aus der Gastronomie: Ein Tool wie RechnungsWächter gleicht Rechnun
 
 Ein Buchhaltungsprogramm oder DATEV Unternehmen online über die Kanzlei reicht. Beide empfangen E-Rechnungen und lesen das XML direkt. Für PDFs gibt es eine Belegerkennung, deren Qualität je nach Anbieter schwankt. Ein eigenes KI-Projekt brauchst du nicht.
 
-Bis 2028 bleibt wenig zu tun. Leg fest, an welche Adresse E-Rechnungen gehen sollen, und gib sie deinen Lieferanten. Frag die größten unter ihnen, wann sie umstellen. Wer mehr als 800.000 € Umsatz hat, schickt dir schon 2027 E-Rechnungen.
+Bis 2028 bleibt wenig zu tun. Leg fest, an welche Adresse E-Rechnungen gehen sollen, und gib sie deinen Lieferanten. Frag die größten unter ihnen, wann sie umstellen. Wer im Vorjahr mehr als 800.000 € Umsatz hatte, schickt dir schon 2027 E-Rechnungen.
 
 Unter etwa 100 Rechnungen im Monat lohnt sich kein eigener Workflow. Das ist meine Einschätzung, keine Studie. Prüf stattdessen, ob dein Programm Rechnungen mit Bestellungen abgleichen kann, falls bei dir viele Rechnungen eine Bestellung haben. Das bringt mehr als bessere Erkennung.
 
 ## Für Mittelständler mit ERP
 
-Die Reihenfolge aus dem Septemberartikel bleibt: erst Parser, dann Dokumenten-KI bei Tausenden Standard-PDFs im Monat, dann Sprachmodell für Sonderfälle. Der Check setzt die Grenze bei etwa 2.000 PDF- und Papierrechnungen im Monat an, das ist ein Erfahrungswert. Die Gewichte verschieben sich aber. Plan das Sprachmodell als Übergang und steck das Budget in Parser, Toleranzen und Abgleich.
+Die Reihenfolge aus dem Septemberartikel bleibt: erst Parser, dann Dokumenten-KI bei Tausenden Standard-PDFs im Monat, dann Sprachmodell für Sonderfälle. Der Check setzt die Grenze bei etwa 2.000 PDF- und Papierrechnungen im Monat an, das ist meine Schätzung. Die Gewichte verschieben sich aber. Plan das Sprachmodell als Übergang und steck das Budget in Parser, Toleranzen und Abgleich.
 
-Für den Abgleich heißt das: Leg fest, ab welcher Preis- oder Mengenabweichung eine Rechnung hängen bleibt. Eine feste Regel dafür gibt es nicht, die Toleranz bestimmt ihr selbst. Dubletten erkennst du über Lieferant, Rechnungsnummer und Betrag, auch wenn dieselbe Rechnung einmal als PDF und einmal als XML kommt. Eine neue IBAN im Lieferantenstamm sollte nur nach dem Vier-Augen-Prinzip gespeichert werden.
+Für den Abgleich heißt das: Leg fest, ab welcher Preis- oder Mengenabweichung eine Rechnung hängen bleibt. Eine feste Regel dafür gibt es nicht, die Toleranz bestimmst du selbst. Dubletten erkennst du über Lieferant, Rechnungsnummer und Betrag, auch wenn dieselbe Rechnung einmal als PDF und einmal als XML kommt. Speicher eine neue IBAN im Lieferantenstamm nur nach dem Vier-Augen-Prinzip.
 
 Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnungen an. Ob er im Rechnungseingang Deutsch voll unterstützt, ist laut [cloudmagazin](https://www.cloudmagazin.com/2026/12/03/angebote-schneller-schreiben-ki-agent-in-business-central/) offen.
 
@@ -97,4 +95,4 @@ Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnunge
 
 Zähl eine Woche lang, wie viele Rechnungen als E-Rechnung, als PDF und auf Papier ankommen. Trag die drei Zahlen in den [Rechnungseingangs-Check](/rechnungseingang-check) ein. Er sagt dir, welcher Weg bei dir die Hauptlast trägt, und schätzt, wie hoch dein Anteil an E-Rechnungen 2028 sein dürfte. Was KI in der Buchhaltung sonst kann, steht in [KI in der Buchhaltung](/blog/ki-in-der-buchhaltung).
 
-Stand: 20. Dezember 2026. Keine Steuerberatung, für deinen Fall frag deine Kanzlei.
+Stand: 20. Dezember 2026. Keine Steuerberatung. Für deinen Fall frag deine Kanzlei.

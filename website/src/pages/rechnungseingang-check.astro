@@ -18,7 +18,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
 
 <Layout
   title="Rechnungseingangs-Check | Busche Cloud"
-  description="Drei Zahlen aus einer Woche Rechnungseingang, ein passender Weg. Mit Schätzung, wie viele E-Rechnungen ab 2028 bei dir ankommen. Läuft im Browser, ohne KI. Deine Zahlen bleiben auf deinem Gerät."
+  description="Trag drei Zahlen aus einer Woche Rechnungseingang ein und bekomm den passenden Weg. Dazu eine Schätzung, wie viele E-Rechnungen ab 2028 bei dir ankommen. Läuft im Browser, ohne KI. Deine Zahlen bleiben auf deinem Gerät."
 >
   <Header />
   <main id="main">
@@ -36,7 +36,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
 
           <Tile variant="white" class="lg:col-span-12 check-card">
             <noscript>
-              <p>Der Check braucht JavaScript. Ohne ihn hilft dir der Vergleich der Wege im Artikel <a class="text-link" href={ausgangsartikel}>E-Rechnung, OCR oder Sprachmodell</a>.</p>
+              <p>Der Check braucht JavaScript. Ohne JavaScript hilft dir der Vergleich der Wege im Artikel <a class="text-link" href={ausgangsartikel}>E-Rechnung, OCR oder Sprachmodell</a>.</p>
             </noscript>
 
             <form id="check-form" class="check-form" novalidate>
@@ -170,12 +170,12 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
                 <li><strong>Seit 1.1.2025:</strong> Alle Unternehmen müssen E-Rechnungen empfangen können.</li>
                 <li><strong>Ab 1.1.2027:</strong> Firmen mit mehr als 800.000 € Umsatz im Vorjahr müssen im Inland E-Rechnungen ausstellen.</li>
                 <li><strong>Bis Ende 2027:</strong> Alle anderen dürfen noch PDF oder Papier schicken. EDI-Rechnungen sind bis dahin unverändert möglich.</li>
-                <li><strong>Ab 1.1.2028:</strong> Die Pflicht gilt für alle Unternehmen im Inland.</li>
-                <li><strong>Dauerhaft ausgenommen:</strong> Kleinbeträge bis 250 € brutto, Fahrausweise, Leistungen von Kleinunternehmern. Keine Pflicht gibt es außerdem bei Rechnungen an Endverbraucher.</li>
+                <li><strong>Ab 1.1.2028:</strong> Die Pflicht gilt für fast alle Unternehmen im Inland.</li>
+                <li><strong>Dauerhaft ausgenommen sind unter anderem:</strong> Kleinbeträge bis 250 € brutto, Fahrausweise, Leistungen von Kleinunternehmern und steuerfreie Umsätze nach § 4 Nr. 8 bis 29 UStG. Keine Pflicht gibt es außerdem bei Rechnungen an Endverbraucher.</li>
               </ul>
             </div>
 
-            <p class="form-note">Stand: {STAND}. Keine Steuer- oder Rechtsberatung, für deinen Fall frag deine Kanzlei.</p>
+            <p class="form-note">Stand: {STAND}. Keine Steuer- oder Rechtsberatung. Für deinen Fall frag deine Steuerberatung.</p>
           </Tile>
 
           <Tile variant="white" size="sm" class={folgeLive ? 'md:col-span-6' : 'md:col-span-12'}>

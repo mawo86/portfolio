@@ -33,7 +33,7 @@ fall('2 Programm, Abgleich, nicht klein', () => {
   const r = bewerte({ ...basis, e: 5, p: 25, s: 2, anteil: 0.9, bestellbezug: 'meiste' });
   assert.equal(r.hauptweg, 'Dein Programm reicht');
   assert.equal(r.wegKuerzel, 'programm');
-  assert.ok(hat(r, 'größter Hebel'));
+  assert.ok(hat(r, 'Am meisten bringt'));
   assert.equal(r.xmlHeute, 16);
   assert.equal(r.xml2028, 92);
   assert.equal(r.monat, 139);
@@ -45,7 +45,7 @@ fall('3 ERP, Sprachmodell, kein Freigabe-Zusatz', () => {
   assert.equal(r.hauptweg, 'Parser zuerst, Sprachmodell für den Rest');
   assert.equal(r.wegKuerzel, 'erp-sprachmodell');
   assert.equal(r.nonXmlMon, 1559);
-  assert.ok(hat(r, 'größter Hebel'));
+  assert.ok(hat(r, 'Am meisten bringt'));
   assert.ok(!hat(r, 'Freigabe'));
   assert.equal(r.xmlHeute, 10);
   assert.equal(r.xml2028, 78);
@@ -82,7 +82,7 @@ fall('7 DATEV, abgeschwächter Abgleich', () => {
   assert.equal(r.hauptweg, 'Dein Programm reicht');
   assert.equal(r.wegKuerzel, 'kanzlei');
   assert.ok(hat(r, 'etwa der Hälfte'));
-  assert.ok(!hat(r, 'größter Hebel'));
+  assert.ok(!hat(r, 'Am meisten bringt'));
   assert.equal(r.monat, 87);
   assert.equal(r.xmlHeute, 15);
   assert.equal(r.xml2028, 79);
@@ -109,7 +109,7 @@ fall('Eigene Ausgangsrechnung', () => {
   assert.match(o('ueber')[0], /Ab 1\.1\.2027/);
   assert.match(o('bis')[0], /ab 2028 nicht mehr/);
   assert.match(o('klein')[0], /keine E-Rechnungen ausstellen/);
-  assert.equal(o('unbekannt').length, 4);
+  assert.equal(o('unbekannt').length, 3);
   for (const u of ['ueber', 'bis', 'unbekannt']) assert.match(o(u).at(-1), /250 €/);
   assert.ok(!o('klein').some(z => z.includes('250 €')), 'Kleinunternehmer bekommen den 250-€-Satz nicht');
 });
@@ -119,7 +119,7 @@ fall('Schritte höchstens drei, Reihenfolge der Zusätze', () => {
   assert.ok(r.schritte.length <= 3);
   assert.equal(r.schritte.length, 3);
   assert.equal(r.weitere.length, 1, 'der vierte Punkt geht nicht verloren');
-  assert.ok(r.zusaetze[0].includes('größter Hebel'));
+  assert.ok(r.zusaetze[0].includes('Am meisten bringt'));
   assert.ok(r.zusaetze[1].includes('Freigabe'));
   assert.ok(r.zusaetze[2].includes('Automatisierungsprojekt'));
 });
