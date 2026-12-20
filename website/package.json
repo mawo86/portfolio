@@ -7,6 +7,7 @@
     "build": "astro build && pagefind --site dist",
     "build:fast": "astro build",
     "preview": "astro preview",
+    "test:check": "node scripts/test-rechnungseingang-check.mjs",
     "check:types": "astro check",
     "check:style": "node scripts/check-style.mjs",
     "check:links": "node scripts/check-links.mjs dist",
