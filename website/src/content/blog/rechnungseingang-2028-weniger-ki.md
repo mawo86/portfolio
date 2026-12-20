@@ -1,9 +1,9 @@
 ---
 title: "Warum dein Rechnungseingang ab 2028 weniger KI braucht"
 description: "Ab 2028 sind Rechnungen zwischen Firmen im Inland grundsätzlich E-Rechnungen. Das Lesen übernimmt dann ein Parser. KI bleibt für Ausnahmen und wandert vom Lesen zum Prüfen."
-date: 2026-12-31
+date: 2027-01-01
 tags: ["E-Rechnung", "Buchhaltung", "KI", "Automatisierung"]
-draft: true
+draft: false
 category: "Automatisierung"
 ---
 

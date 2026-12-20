@@ -96,7 +96,7 @@ npm run check       # Typen, Stil, Build, Links, Budget (vor jedem Push)
 - Fonts selbst gehostet: Manrope (Display), Roboto (Body), JetBrains Mono. Pill-Buttons, Karten mit Kontur statt Schatten. Neue Komponenten in Rollen denken (ink = Fläche, bone = Text, brand = Signal). Das Logo ist die Wortmarke in `src/components/Logo.astro`.
 
 ### Blog
-- 36 Artikel live, 1 Draft (`rechnungseingang-2028-weniger-ki`, Folgeartikel zum Rechnungseingangs-Check, wartet auf Freigabe und Datum; `/rechnungseingang-check` verlinkt ihn erst, wenn er live ist). Artikel nutzen die Skills `blog-artikel` und `meine-stimme`: Blockquotes als Callouts, Unsplash-Bilder via `<figure>/<figcaption>`, keine Gedankenstriche im Fließtext, keine `---`-Trenner.
+- 37 Artikel live (jüngster: `rechnungseingang-2028-weniger-ki`, Datum 2027-01-01), keine Drafts. Artikel nutzen die Skills `blog-artikel` und `meine-stimme`: Blockquotes als Callouts, Unsplash-Bilder via `<figure>/<figcaption>`, keine Gedankenstriche im Fließtext, keine `---`-Trenner.
 - **Kategorien** sind hart kodiert: Strategie, Automatisierung, Grundlagen, Branchen, Tools & Setup, SAP & Enterprise, Datenschutz, Erfahrungsbericht. Neue Kategorie = Frontmatter + `CATEGORY_ORDER` in `pages/blog/index.astro` + `kategorieTonal` in `lib/tonal.ts` + diese Liste.
 - Regel für künftige Artikel: keine Kundenanekdoten, solange es kein echtes Kundenprojekt gibt. Zahlen mit Quelle oder als Erfahrungswert kennzeichnen.
 - `/tools` (Affiliate-Links, `AffiliateDisclosure`) bleibt, weil rund 30 Blog-Zeilen darauf verlinken.
