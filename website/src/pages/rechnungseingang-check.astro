@@ -235,10 +235,22 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
 
   function fehler(text: string | null, feld?: string) {
     if (fehlerEl) zeige(fehlerEl, text);
-    for (const id of Object.values(FELDER)) document.getElementById(id)?.removeAttribute('aria-invalid');
+    for (const id of Object.values(FELDER)) {
+      const el = document.getElementById(id);
+      if (!el) continue;
+      el.removeAttribute('aria-invalid');
+      // Verweis auf die Fehlermeldung wieder entfernen, eigene Hilfetexte (help-zahlen) bleiben.
+      const rest = (el.getAttribute('aria-describedby') ?? '').split(' ').filter(t => t && t !== 'check-fehler');
+      if (rest.length) el.setAttribute('aria-describedby', rest.join(' '));
+      else el.removeAttribute('aria-describedby');
+    }
     const ziel = feld ? document.querySelector<HTMLElement>(feld === 'freigabe' ? 'input[name=freigabe]' : '#' + FELDER[feld]) : null;
     if (text && ziel) {
-      if (feld !== 'freigabe') ziel.setAttribute('aria-invalid', 'true');
+      if (feld !== 'freigabe') {
+        ziel.setAttribute('aria-invalid', 'true');
+        const vorhanden = ziel.getAttribute('aria-describedby');
+        ziel.setAttribute('aria-describedby', vorhanden ? `${vorhanden} check-fehler` : 'check-fehler');
+      }
       ziel.focus();
     }
   }

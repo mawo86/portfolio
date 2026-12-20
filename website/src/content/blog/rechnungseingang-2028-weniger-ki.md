@@ -7,9 +7,9 @@ draft: true
 category: "Automatisierung"
 ---
 
-Am 1. Januar 2027 endet für Firmen mit mehr als 800.000 € Umsatz die Übergangszeit beim Ausstellen von E-Rechnungen. Ein Jahr später gilt die Pflicht für alle Unternehmen im Inland.
+Am 1. Januar 2027 endet für Firmen mit mehr als 800.000 € Umsatz die Übergangszeit beim Ausstellen von E-Rechnungen. Ein Jahr später gilt die Pflicht grundsätzlich für alle Unternehmen im Inland.
 
-Meine These: Für diese Rechnungen brauchst du zum Lesen keine KI, sondern einen Parser. KI bleibt für die Ausnahmen und wandert vom Lesen zum Prüfen. Im [Vergleich der vier Wege vom September](/blog/rechnungseingang-technik-vergleich) war der XML-Parser der Weg, der nichts kostet. Ab 2028 trägt er die Hauptlast.
+Meine These: Für diese Rechnungen reicht zum Lesen ein Parser. KI bleibt für die Ausnahmen und wandert vom Lesen zum Prüfen. Im [Vergleich der vier Wege vom September](/blog/rechnungseingang-technik-vergleich) war der XML-Parser der Weg, der nichts kostet. Ab 2028 trägt er die Hauptlast.
 
 <figure>
   <img src="https://images.unsplash.com/photo-1649209979970-f01d950cc5ed?auto=format&fit=crop&w=1200&q=80" alt="Taschenrechner, Stift und lose Belege auf einem Holztisch" />
@@ -23,7 +23,7 @@ Meine These: Für diese Rechnungen brauchst du zum Lesen keine KI, sondern einen
 | Seit 1.1.2025 | Alle Unternehmen | E-Rechnungen empfangen können |
 | Ab 1.1.2027 | Inländische Unternehmen mit mehr als 800.000 € Umsatz im Vorjahr | E-Rechnungen an andere Firmen im Inland ausstellen |
 | Bis 31.12.2027 | Alle anderen | PDF oder Papier bleibt erlaubt |
-| Ab 1.1.2028 | Alle Unternehmen im Inland | E-Rechnungen ausstellen |
+| Ab 1.1.2028 | Alle Unternehmen im Inland außer Kleinunternehmern | E-Rechnungen ausstellen |
 
 Die Schwelle richtet sich nach dem Umsatz des Vorjahres, für 2027 also nach 2026. Liegst du genau bei 800.000 €, gehörst du noch zur Übergangsregel. Rechnungen im EDI-Verfahren bleiben bis Ende 2027 unverändert möglich ([ZDH](https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/elektronische-rechnung/info-veranstaltung-e-rechnung-frankfurt-main)). Quellen: [ZDH](https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/elektronische-rechnung/), [IHK Stuttgart](https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/steuerrecht/steuermeldungen/e-rechnungen-5864496), [IHK Magdeburg](https://www.ihk.de/magdeburg/recht/allgemeine-rechtsauskuenfte-1/steuerrecht/obligatorische-e-rechnungen-ab-2025-6195316).
 
@@ -33,7 +33,9 @@ Der ZDH erwähnt eine Forderung, die Ausstellungspflicht auf den 1.1.2028 zu ver
 
 Der Anteil an XML steigt. Bei ZUGFeRD steckt das XML im PDF, und nach Auffassung des Bundesfinanzministeriums sind bei Abweichungen die Daten des strukturierten Teils maßgebend ([BMF-FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html)). Das lesbare PDF ist dann nur die Darstellung.
 
-Damit trägt Weg 1 aus dem Septemberartikel künftig die Hauptlast. Ein Parser liest das XML in Millisekunden, die Fehlerquote geht gegen null, die Kosten auch. Ein Sprachmodell auf XML loszulassen kostet Geld und bringt nichts.
+Damit trägt Weg 1 aus dem Septemberartikel künftig die Hauptlast. Ein Parser liest die Felder so, wie sie im XML stehen, und muss nichts erkennen. Pro Rechnung kostet er praktisch nichts. Ein Sprachmodell auf XML loszulassen kostet Geld und bringt keinen Vorteil.
+
+Ein paar Regeln braucht auch der Parser. Er prüft, ob die Pflichtfelder gefüllt sind, ob die Positionen die Summe ergeben und ob der Lieferant im Stamm steht. Was er nicht zuordnen kann, landet auf einer Liste für die Buchhaltung. Das bleibt Handarbeit, aber es sind wenige Fälle.
 
 > Planst du heute ein KI-Projekt für die Rechnungserfassung, plan es als Übergang und steck das Budget in den Abgleich.
 
@@ -49,7 +51,7 @@ Nicht jede Rechnung wird eine E-Rechnung. Diese Fälle bleiben:
 
 **Privatpersonen und Sonderfälle.** Bei Rechnungen an Endverbraucher und bei steuerfreien Umsätzen nach § 4 Nr. 8 bis 29 UStG besteht keine Pflicht ([IHK München und Oberbayern](https://www.ihk.de/meo/recht-und-steuern/steuerrecht/umsatzsteuer/e-rechnung-ab-01-01-2025-6277246)).
 
-**Lieferscheine und Fotos.** Sie sind keine Rechnungen, spielen aber beim Abgleich eine Rolle und kommen nie als XML.
+**Lieferscheine und Fotos.** Sie sind keine Rechnungen, spielen aber beim Abgleich eine Rolle und kommen meist nicht als XML.
 
 **Fehlerhafte E-Rechnungen.** Fehlt das XML oder ist es unlesbar, braucht der Workflow einen Plan B, und der liest das PDF mit einem Sprachmodell. Weicht das XML vom PDF ab, gilt der strukturierte Teil. Das klärst du mit dem Lieferanten.
 
@@ -57,7 +59,9 @@ Für diese Fälle gilt weiter, was im Septemberartikel steht: Beträge nachrechn
 
 ## Wohin KI wandert: vom Lesen zum Prüfen
 
-Wenn das Lesen billig wird, entsteht der Wert beim Prüfen. Dabei helfen ein Sprachmodell oder feste Regeln:
+> Wenn das Lesen billig wird, entsteht der Wert beim Prüfen.
+
+Dabei helfen ein Sprachmodell oder feste Regeln:
 
 **Abgleich mit Bestellung und Lieferschein.** Stimmen Menge und Preis? Wurde überhaupt geliefert?
 
@@ -77,11 +81,15 @@ Ein Beispiel aus der Gastronomie: Ein Tool wie RechnungsWächter gleicht Rechnun
 
 Ein Buchhaltungsprogramm oder DATEV Unternehmen online über die Kanzlei reicht. Beide empfangen E-Rechnungen und lesen das XML direkt. Für PDFs gibt es eine Belegerkennung, deren Qualität je nach Anbieter schwankt. Ein eigenes KI-Projekt brauchst du nicht.
 
+Bis 2028 bleibt wenig zu tun. Leg fest, an welche Adresse E-Rechnungen gehen sollen, und gib sie deinen Lieferanten. Frag die größten unter ihnen, wann sie umstellen. Wer mehr als 800.000 € Umsatz hat, schickt dir schon 2027 E-Rechnungen.
+
 Unter etwa 100 Rechnungen im Monat lohnt sich kein eigener Workflow. Das ist meine Einschätzung, keine Studie. Prüf stattdessen, ob dein Programm Rechnungen mit Bestellungen abgleichen kann, falls bei dir viele Rechnungen eine Bestellung haben. Das bringt mehr als bessere Erkennung.
 
 ## Für Mittelständler mit ERP
 
-Die Reihenfolge aus dem Septemberartikel bleibt: erst Parser, dann Dokumenten-KI bei Tausenden Standard-PDFs im Monat, dann Sprachmodell für Sonderfälle. Die Gewichte verschieben sich aber. Plan das Sprachmodell als Übergang und steck das Budget in Parser, Toleranzen und Abgleich.
+Die Reihenfolge aus dem Septemberartikel bleibt: erst Parser, dann Dokumenten-KI bei Tausenden Standard-PDFs im Monat, dann Sprachmodell für Sonderfälle. Der Check setzt die Grenze bei etwa 2.000 PDF- und Papierrechnungen im Monat an, das ist ein Erfahrungswert. Die Gewichte verschieben sich aber. Plan das Sprachmodell als Übergang und steck das Budget in Parser, Toleranzen und Abgleich.
+
+Für den Abgleich heißt das: Leg fest, ab welcher Preis- oder Mengenabweichung eine Rechnung hängen bleibt. Eine feste Regel dafür gibt es nicht, die Toleranz bestimmt ihr selbst. Dubletten erkennst du über Lieferant, Rechnungsnummer und Betrag, auch wenn dieselbe Rechnung einmal als PDF und einmal als XML kommt. Eine neue IBAN im Lieferantenstamm sollte nur nach dem Vier-Augen-Prinzip gespeichert werden.
 
 Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnungen an. Ob er im Rechnungseingang Deutsch voll unterstützt, ist laut [cloudmagazin](https://www.cloudmagazin.com/2026/12/03/angebote-schneller-schreiben-ki-agent-in-business-central/) offen.
 
