@@ -8,6 +8,7 @@ const pages = Object.fromEntries([
   ['index', { title: 'KI und Automatisierung aus der Praxis.', description: 'Busche Cloud · Was funktioniert, welche Werkzeuge taugen und was nicht', tag: 'Busche Cloud' }],
   ['blog', { title: 'Aus der Praxis', description: 'Was bei KI im Mittelstand funktioniert. Und was nicht.', tag: 'Blog' }],
   ['heiraten-sich', { title: 'Heiraten sich', description: 'Mein Projekt: eine private Hochzeitsseite zum Selbstgestalten. 99 € einmalig, 24 Monate online, kein Abo.', tag: 'Projekt' }],
+  ['rechnungseingang-check', { title: 'Rechnungseingangs-Check', description: 'Drei Zahlen, ein Weg. Und was sich 2027 und 2028 ändert.', tag: 'Werkzeug' }],
   ['tools', { title: 'Womit ich arbeite', description: 'Tools, die bei mir wirklich im Einsatz sind', tag: 'Tools' }],
 ]);
 
