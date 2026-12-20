@@ -4,7 +4,7 @@
 /** @typedef {'keins' | 'programm' | 'datev' | 'erp'} System */
 /** @typedef {'kaum' | 'haelfte' | 'meiste'} Bestellbezug */
 /** @typedef {'ueber' | 'bis' | 'klein' | 'unbekannt'} Umsatz */
-/** @typedef {'ohne-programm' | 'programm' | 'kanzlei' | 'erp-sprachmodell' | 'erp-dokumenten-ki'} WegKuerzel */
+/** @typedef {'ohne-programm' | 'programm' | 'kanzlei' | 'erp-parser' | 'erp-sprachmodell' | 'erp-dokumenten-ki'} WegKuerzel */
 
 /**
  * @typedef {Object} Eingaben
@@ -28,6 +28,7 @@
  * @property {string | null} hinweis
  * @property {string[]} zusaetze
  * @property {string[]} schritte höchstens drei
+ * @property {string[]} weitere Zusätze, die nicht mehr unter die ersten drei Punkte passen
  * @property {string[]} ausgang
  * @property {number} wocheGesamt
  * @property {number} monat
@@ -45,6 +46,10 @@ const SYSTEME = ['keins', 'programm', 'datev', 'erp'];
 const BESTELLBEZUG = ['kaum', 'haelfte', 'meiste'];
 const UMSAETZE = ['ueber', 'bis', 'klein', 'unbekannt'];
 
+const HINWEIS_BC =
+  'Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnungen. ' +
+  'Ob er Deutsch voll unterstützt, war im Dezember 2026 offen.';
+
 const AUSNAHME_250 = 'Kleinbeträge bis 250 € brutto sind ausgenommen.';
 
 /** @param {unknown} v */
@@ -54,42 +59,49 @@ function istGanzeZahl(v) {
 
 /**
  * @param {Partial<Eingaben>} eingaben
- * @returns {{ ok: false, fehler: string } | Ergebnis}
+ * @returns {{ ok: false, feld: string, fehler: string } | Ergebnis}
  */
 export function bewerte(eingaben) {
   const { e, p, s, anteil, system, bestellbezug, freigabe, umsatz } = eingaben ?? {};
 
-  if (![e, p, s].every(istGanzeZahl)) {
-    return { ok: false, fehler: 'Gib ganze Zahlen ab 0 ein, ohne Komma und ohne Minus.' };
+  for (const [feld, wert] of /** @type {const} */ ([['e', e], ['p', p], ['s', s]])) {
+    if (typeof wert !== 'number' || !Number.isFinite(wert) || !Number.isInteger(wert) || wert < 0) {
+      return { ok: false, feld, fehler: 'Nur ganze Zahlen ab 0, ohne Punkt, Komma oder Minus.' };
+    }
+    if (!istGanzeZahl(wert)) {
+      return { ok: false, feld, fehler: 'Die Zahl ist zu groß. Trag höchstens 1.000.000 ein.' };
+    }
   }
   const ee = /** @type {number} */ (e);
   const pp = /** @type {number} */ (p);
   const ss = /** @type {number} */ (s);
   const T = ee + pp + ss;
   if (T <= 0) {
-    return { ok: false, fehler: 'Gib mindestens eine Zahl größer 0 ein.' };
+    return { ok: false, feld: 'e', fehler: 'Gib mindestens eine Zahl größer 0 ein.' };
   }
   if (typeof anteil !== 'number' || !Number.isFinite(anteil) || anteil < 0 || anteil > 1) {
-    return { ok: false, fehler: 'Wähle bei Frage 4 eine Antwort.' };
+    return { ok: false, feld: 'anteil', fehler: 'Wähle bei der Frage zu PDF- und Papierrechnungen von Inlandsfirmen eine Antwort.' };
   }
   if (!SYSTEME.includes(/** @type {string} */ (system))) {
-    return { ok: false, fehler: 'Wähle bei Frage 5 eine Antwort.' };
+    return { ok: false, feld: 'system', fehler: 'Wähle aus, womit du heute arbeitest.' };
   }
   if (!BESTELLBEZUG.includes(/** @type {string} */ (bestellbezug))) {
-    return { ok: false, fehler: 'Wähle bei Frage 6 eine Antwort.' };
+    return { ok: false, feld: 'bestellbezug', fehler: 'Wähle aus, wie viele Rechnungen eine Bestellung oder einen Lieferschein haben.' };
   }
   if (typeof freigabe !== 'boolean') {
-    return { ok: false, fehler: 'Wähle bei Frage 7 Ja oder Nein.' };
+    return { ok: false, feld: 'freigabe', fehler: 'Wähle Ja oder Nein bei der Frage zur Freigabe.' };
   }
-  if (umsatz && !UMSAETZE.includes(umsatz)) {
-    return { ok: false, fehler: 'Wähle bei Frage 8 eine der Antworten oder lass sie leer.' };
+  if (umsatz != null && umsatz !== '' && !UMSAETZE.includes(umsatz)) {
+    return { ok: false, feld: 'umsatz', fehler: 'Wähle bei der Frage zum Umsatz eine der Antworten oder lass sie leer.' };
   }
 
   const nonXml = pp + ss;
   const monat = Math.round(T * WOCHEN_PRO_MONAT);
   const nonXmlMon = Math.round(nonXml * WOCHEN_PRO_MONAT);
   const xmlHeute = Math.round((100 * ee) / T);
-  const xml2028 = Math.round((100 * (ee + nonXml * anteil)) / T);
+  // Anteil in ganzen Prozent rechnen, damit Gleitkomma-Reste keine .5-Grenze kippen (9/11/0 bei 0,9 ergibt sonst 94 statt 95).
+  const anteilProzent = Math.round(anteil * 100);
+  const xml2028 = Math.round((100 * ee + nonXml * anteilProzent) / T);
   const klein = monat < KLEIN_GRENZE;
 
   /** @type {WegKuerzel} */
@@ -112,7 +124,14 @@ export function bewerte(eingaben) {
     hauptweg = 'Dein Programm reicht';
     begruendung =
       'Es empfängt E-Rechnungen und bringt eine Belegerkennung für PDFs mit. Kläre mit deiner Kanzlei, wie die Belege dorthin kommen.';
-    wegSchritt = 'Kläre mit deiner Kanzlei, wie die Belege zu ihr kommen.';
+    wegSchritt = 'Kläre mit deiner Kanzlei, falls du eine hast, wie die Belege zu ihr kommen.';
+  } else if (nonXml === 0) {
+    wegKuerzel = 'erp-parser';
+    hauptweg = 'Parser reicht';
+    begruendung =
+      'Bei dir kommen nur E-Rechnungen an. Ein Parser liest das XML, ein Sprachmodell brauchst du dafür nicht.';
+    wegSchritt = 'Lass einen Parser die E-Rechnungen lesen und investier in den Abgleich.';
+    hinweis = HINWEIS_BC;
   } else {
     const mitDokumentenKi = nonXmlMon >= DOKUMENTEN_KI_GRENZE;
     wegKuerzel = mitDokumentenKi ? 'erp-dokumenten-ki' : 'erp-sprachmodell';
@@ -130,9 +149,7 @@ export function bewerte(eingaben) {
     wegSchritt = mitDokumentenKi
       ? 'Setz einen Parser für E-Rechnungen auf, dazu Dokumenten-KI für Standard-PDFs.'
       : 'Setz einen Parser für E-Rechnungen auf und lass den Rest ein Sprachmodell lesen.';
-    hinweis =
-      'Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnungen. ' +
-      'Ob er Deutsch voll unterstützt, war im Dezember 2026 offen.';
+    hinweis = HINWEIS_BC;
   }
 
   /** @type {string[]} */
@@ -140,12 +157,16 @@ export function bewerte(eingaben) {
   if (bestellbezug === 'meiste') {
     zusaetze.push(
       'Dein größter Hebel ist der Abgleich mit Bestellung und Lieferschein: falsche Preise, Mengen, doppelte Rechnungen. ' +
-        'Prüf, ob dein Programm das kann. Das bringt mehr als bessere Erkennung.'
+        (system === 'keins'
+          ? 'Achte bei der Wahl deines Programms darauf, dass es das kann. '
+          : 'Prüf, ob dein Programm das kann. ') +
+        'Das bringt mehr als bessere Erkennung.'
     );
   } else if (bestellbezug === 'haelfte') {
     zusaetze.push(
       'Bei etwa der Hälfte deiner Rechnungen gibt es eine Bestellung oder einen Lieferschein. ' +
-        'Prüf, ob dein Programm den Abgleich dafür kann, er fängt falsche Preise, Mengen und doppelte Rechnungen ab.'
+        (system === 'keins' ? 'Achte bei der Wahl deines Programms auf den Abgleich, ' : 'Prüf, ob dein Programm den Abgleich kann, ') +
+        'er fängt falsche Preise, Mengen und doppelte Rechnungen ab.'
     );
   }
   if (freigabe && system !== 'erp') {
@@ -154,9 +175,13 @@ export function bewerte(eingaben) {
     );
   }
   if (klein) {
-    zusaetze.push(`Bei rund ${monat} Rechnungen im Monat lohnt sich kein eigenes Automatisierungsprojekt.`);
+    zusaetze.push(
+      system === 'erp'
+        ? `Bei rund ${monat} Rechnungen im Monat reicht die Vorerfassung deines ERP. Ein eigenes Projekt lohnt sich nicht.`
+        : `Bei rund ${monat} Rechnungen im Monat lohnt sich kein eigenes Automatisierungsprojekt.`
+    );
   }
-  if (xml2028 >= 80 && system === 'erp') {
+  if (xml2028 >= 80 && system === 'erp' && nonXml > 0) {
     zusaetze.push('Plan das Sprachmodell als Übergang. Investier in Parser und Abgleich.');
   }
 
@@ -175,9 +200,11 @@ export function bewerte(eingaben) {
       'Maßgeblich ist der Gesamtumsatz 2026.'
     );
   }
-  if (ausgang.length) ausgang.push(AUSNAHME_250);
+  if (ausgang.length && umsatz !== 'klein') ausgang.push(AUSNAHME_250);
 
-  const schritte = [wegSchritt, ...zusaetze].slice(0, 3);
+  const alle = [wegSchritt, ...zusaetze];
+  const schritte = alle.slice(0, 3);
+  const weitere = alle.slice(3);
 
   return {
     ok: true,
@@ -188,6 +215,7 @@ export function bewerte(eingaben) {
     hinweis,
     zusaetze,
     schritte,
+    weitere,
     ausgang,
     wocheGesamt: T,
     monat,

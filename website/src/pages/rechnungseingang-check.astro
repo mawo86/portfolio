@@ -18,7 +18,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
 
 <Layout
   title="Rechnungseingangs-Check | Busche Cloud"
-  description="Drei Zahlen aus einer Woche Rechnungseingang, ein passender Weg. Mit Schätzung, wie viele E-Rechnungen ab 2028 bei dir ankommen. Läuft im Browser, ohne KI, nichts wird gesendet."
+  description="Drei Zahlen aus einer Woche Rechnungseingang, ein passender Weg. Mit Schätzung, wie viele E-Rechnungen ab 2028 bei dir ankommen. Läuft im Browser, ohne KI. Deine Zahlen bleiben auf deinem Gerät."
 >
   <Header />
   <main id="main">
@@ -31,7 +31,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
             <p class="lead !text-bone-400">
               Zähl eine Woche lang deine Eingangsrechnungen, trag drei Zahlen ein und beantworte ein paar Fragen. Du siehst, welcher Weg bei dir die Hauptlast trägt, ob du ein eigenes KI-Projekt brauchst und was sich 2027 und 2028 ändert.
             </p>
-            <p class="mt-4 text-[0.95rem] text-bone-400">Läuft komplett in deinem Browser. Nichts wird gespeichert oder gesendet.</p>
+            <p class="mt-4 text-[0.95rem] text-bone-400">Läuft komplett in deinem Browser. Deine Zahlen werden nicht gespeichert und nicht gesendet. Gezählt wird nur anonym, welcher Weg herauskommt.</p>
           </Tile>
 
           <Tile variant="white" class="lg:col-span-12 check-card">
@@ -42,22 +42,21 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
             <form id="check-form" class="check-form" novalidate>
               <fieldset class="check-fieldset">
                 <legend class="check-legend">Eine typische Woche</legend>
-                <p class="check-help" id="help-zahlen">E-Rechnung heißt: Es steckt eine XML-Datei drin (XRechnung oder ZUGFeRD). Dein Buchhaltungsprogramm zeigt das meist an.</p>
+                <p class="check-help" id="help-zahlen">E-Rechnung heißt: Es steckt eine XML-Datei drin (XRechnung oder ZUGFeRD). Dein Buchhaltungsprogramm zeigt das meist an. Ein leeres Feld zählt als 0.</p>
                 <div class="check-grid-3">
                   <div class="check-field">
                     <label for="f-e">Wie viele Rechnungen kamen als E-Rechnung?</label>
-                    <input class="input" id="f-e" name="e" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="help-zahlen check-zahlen-fehler" />
+                    <input class="input" id="f-e" name="e" type="text" inputmode="numeric" autocomplete="off" aria-describedby="help-zahlen" />
                   </div>
                   <div class="check-field">
                     <label for="f-p">Wie viele als PDF ohne XML?</label>
-                    <input class="input" id="f-p" name="p" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="check-zahlen-fehler" />
+                    <input class="input" id="f-p" name="p" type="text" inputmode="numeric" autocomplete="off"  />
                   </div>
                   <div class="check-field">
                     <label for="f-s">Wie viele auf Papier, als Scan oder Foto?</label>
-                    <input class="input" id="f-s" name="s" type="text" inputmode="numeric" autocomplete="off" required aria-describedby="check-zahlen-fehler" />
+                    <input class="input" id="f-s" name="s" type="text" inputmode="numeric" autocomplete="off"  />
                   </div>
                 </div>
-                <p class="check-error" id="check-zahlen-fehler" role="alert" hidden></p>
               </fieldset>
 
               <fieldset class="check-fieldset">
@@ -76,6 +75,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
                   <div class="check-field">
                     <label for="f-system">Womit arbeitest du heute?</label>
                     <select class="input" id="f-system" name="system" required>
+                      <option value="">Bitte wählen</option>
                       <option value="keins">kein Programm (Ordner, Papier an die Kanzlei)</option>
                       <option value="programm">Buchhaltungsprogramm wie Lexware Office oder sevDesk</option>
                       <option value="datev">DATEV Unternehmen online über die Kanzlei</option>
@@ -85,6 +85,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
                   <div class="check-field">
                     <label for="f-bestellbezug">Wie viele Rechnungen haben eine Bestellung oder einen Lieferschein dahinter?</label>
                     <select class="input" id="f-bestellbezug" name="bestellbezug" required>
+                      <option value="">Bitte wählen</option>
                       <option value="kaum">kaum</option>
                       <option value="haelfte">etwa die Hälfte</option>
                       <option value="meiste">die meisten</option>
@@ -112,6 +113,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
                 </div>
               </fieldset>
 
+              <p class="check-error" id="check-fehler" role="alert" hidden></p>
               <div class="check-actions">
                 <button class="btn btn-primary min-h-[52px] text-base" type="submit">Auswerten</button>
                 <button class="btn btn-ghost min-h-[52px] text-base" type="reset" id="check-reset">Zurücksetzen</button>
@@ -123,6 +125,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
               <div class="check-way">
                 <p class="h3 display" id="result-hauptweg"></p>
                 <p id="result-begruendung"></p>
+                <p class="muted" id="result-monat"></p>
                 <p class="muted" id="result-erklaerung" hidden></p>
                 <p class="muted" id="result-hinweis" hidden></p>
               </div>
@@ -145,6 +148,11 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
               <h3 class="check-h">Was du jetzt tun kannst</h3>
               <ul class="check-list" id="result-schritte"></ul>
 
+              <div id="result-weitere-box" hidden>
+                <h3 class="check-h">Außerdem</h3>
+                <ul class="check-list" id="result-weitere"></ul>
+              </div>
+
               <div id="result-ausgang-box" hidden>
                 <h3 class="check-h">Dein Rechnungsausgang</h3>
                 <ul class="check-list" id="result-ausgang"></ul>
@@ -163,7 +171,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
                 <li><strong>Ab 1.1.2027:</strong> Firmen mit mehr als 800.000 € Umsatz im Vorjahr müssen im Inland E-Rechnungen ausstellen.</li>
                 <li><strong>Bis Ende 2027:</strong> Alle anderen dürfen noch PDF oder Papier schicken. EDI-Rechnungen sind bis dahin unverändert möglich.</li>
                 <li><strong>Ab 1.1.2028:</strong> Die Pflicht gilt für alle Unternehmen im Inland.</li>
-                <li><strong>Dauerhaft ausgenommen:</strong> Kleinbeträge bis 250 € brutto, Fahrausweise, Leistungen von Kleinunternehmern, Rechnungen an Endverbraucher.</li>
+                <li><strong>Dauerhaft ausgenommen:</strong> Kleinbeträge bis 250 € brutto, Fahrausweise, Leistungen von Kleinunternehmern. Keine Pflicht gibt es außerdem bei Rechnungen an Endverbraucher.</li>
               </ul>
             </div>
 
@@ -194,8 +202,11 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
 
   const form = document.getElementById('check-form') as HTMLFormElement | null;
   const result = document.getElementById('check-result') as HTMLElement | null;
-  const zahlenFehler = document.getElementById('check-zahlen-fehler') as HTMLElement | null;
+  const fehlerEl = document.getElementById('check-fehler') as HTMLElement | null;
   const $ = (id: string) => document.getElementById(id) as HTMLElement;
+  const FELDER: Record<string, string> = {
+    e: 'f-e', p: 'f-p', s: 'f-s', anteil: 'f-anteil', system: 'f-system', bestellbezug: 'f-bestellbezug', umsatz: 'f-umsatz',
+  };
 
   let letzterText = '';
 
@@ -222,14 +233,13 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
     el.hidden = !text;
   }
 
-  function fehler(text: string | null) {
-    if (!zahlenFehler) return;
-    zeige(zahlenFehler, text);
-    for (const id of ['f-e', 'f-p', 'f-s']) {
-      const el = document.getElementById(id);
-      if (!el) continue;
-      if (text) el.setAttribute('aria-invalid', 'true');
-      else el.removeAttribute('aria-invalid');
+  function fehler(text: string | null, feld?: string) {
+    if (fehlerEl) zeige(fehlerEl, text);
+    for (const id of Object.values(FELDER)) document.getElementById(id)?.removeAttribute('aria-invalid');
+    const ziel = feld ? document.querySelector<HTMLElement>(feld === 'freigabe' ? 'input[name=freigabe]' : '#' + FELDER[feld]) : null;
+    if (text && ziel) {
+      if (feld !== 'freigabe') ziel.setAttribute('aria-invalid', 'true');
+      ziel.focus();
     }
   }
 
@@ -251,9 +261,8 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
     });
 
     if (!r.ok) {
-      fehler(r.fehler);
       if (result) result.hidden = true;
-      (document.getElementById(Number.isNaN(e) ? 'f-e' : Number.isNaN(p) ? 'f-p' : Number.isNaN(s) ? 'f-s' : 'f-e') as HTMLElement).focus();
+      fehler(r.fehler, r.feld);
       return;
     }
     fehler(null);
@@ -262,11 +271,14 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
     zeige($('result-begruendung'), r.begruendung);
     zeige($('result-erklaerung'), r.erklaerung);
     zeige($('result-hinweis'), r.hinweis);
+    $('result-monat').textContent = `Bei dir sind das rund ${r.monat} Rechnungen im Monat.`;
     $('bar-heute-label').textContent = `Heute: ${r.xmlHeute} % E-Rechnungen`;
     $('bar-2028-label').textContent = `Ab 2028 geschätzt: rund ${r.xml2028} %`;
     $('bar-heute').style.width = `${r.xmlHeute}%`;
     $('bar-2028').style.width = `${r.xml2028}%`;
     liste('result-schritte', r.schritte);
+    liste('result-weitere', r.weitere);
+    $('result-weitere-box').hidden = r.weitere.length === 0;
     liste('result-ausgang', r.ausgang);
     $('result-ausgang-box').hidden = r.ausgang.length === 0;
 
@@ -274,9 +286,12 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
       'Rechnungseingangs-Check (busche.cloud)',
       `Hauptweg: ${r.hauptweg}`,
       r.begruendung,
+      ...(r.erklaerung ? [r.erklaerung] : []),
+      ...(r.hinweis ? [r.hinweis] : []),
       `Heute ${r.xmlHeute} % E-Rechnungen, ab 2028 geschätzt rund ${r.xml2028} %.`,
       `Rechnungen pro Monat: rund ${r.monat}.`,
       ...r.schritte.map(t => `- ${t}`),
+      ...r.weitere.map(t => `- ${t}`),
       ...r.ausgang.map(t => `- ${t}`),
       'Keine Steuer- oder Rechtsberatung.',
     ].join('\n');
@@ -286,7 +301,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
       result.hidden = false;
       $('result-title').focus();
     }
-    // Nur das Ergebnis-Kürzel wird gezählt, keine Eingabewerte.
+    // Gezählt wird nur das Ergebnis-Kürzel (ein Ergebnis-Typ, der aus den Antworten folgt), nie die Eingabewerte selbst.
     (window as unknown as { bcTrack?: (n: string) => void }).bcTrack?.('check-ergebnis-' + r.wegKuerzel);
   });
 
@@ -294,6 +309,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
     fehler(null);
     if (result) result.hidden = true;
     $('check-copy-status').textContent = '';
+    document.getElementById('f-e')?.focus();
   });
 
   $('check-copy')?.addEventListener('click', async () => {
@@ -302,7 +318,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
       await navigator.clipboard.writeText(letzterText);
       status.textContent = 'Kopiert.';
     } catch {
-      status.textContent = 'Kopieren hat nicht geklappt. Markier den Text und kopier ihn von Hand.';
+      status.textContent = 'Kopieren hat nicht geklappt. Markier das Ergebnis oben und kopier es von Hand.';
     }
   });
 </script>
@@ -323,6 +339,7 @@ const folgeLive = (await getCollection('blog', ({ data }) => !data.draft)).some(
   .check-field--narrow { max-width: 420px; }
   .check-card select.input { appearance: auto; padding-right: 14px; border-radius: 14px; min-height: 52px; height: auto; padding-top: 10px; padding-bottom: 10px; }
   .check-card input[type="text"].input { border-radius: 14px; }
+  .check-card .input { border-color: #8e918f; }
   .check-radios { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .check-radios legend { width: 100%; margin-bottom: 8px; }
   .check-radio { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }

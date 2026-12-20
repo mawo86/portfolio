@@ -110,16 +110,91 @@ fall('Eigene Ausgangsrechnung', () => {
   assert.match(o('bis')[0], /ab 2028 nicht mehr/);
   assert.match(o('klein')[0], /keine E-Rechnungen ausstellen/);
   assert.equal(o('unbekannt').length, 4);
-  for (const u of ['ueber', 'bis', 'klein', 'unbekannt']) assert.match(o(u).at(-1), /250 €/);
+  for (const u of ['ueber', 'bis', 'unbekannt']) assert.match(o(u).at(-1), /250 €/);
+  assert.ok(!o('klein').some(z => z.includes('250 €')), 'Kleinunternehmer bekommen den 250-€-Satz nicht');
 });
 
 fall('Schritte höchstens drei, Reihenfolge der Zusätze', () => {
   const r = bewerte({ ...basis, e: 1, p: 1, s: 0, anteil: 0.9, freigabe: true, bestellbezug: 'meiste' });
   assert.ok(r.schritte.length <= 3);
-  assert.equal(r.schritte.length, 4 > 3 ? 3 : 0);
+  assert.equal(r.schritte.length, 3);
+  assert.equal(r.weitere.length, 1, 'der vierte Punkt geht nicht verloren');
   assert.ok(r.zusaetze[0].includes('größter Hebel'));
   assert.ok(r.zusaetze[1].includes('Freigabe'));
   assert.ok(r.zusaetze[2].includes('Automatisierungsprojekt'));
+});
+
+fall('Zusätze gehen nie verloren: schritte + weitere = Weg + alle Zusätze', () => {
+  const r = bewerte({ ...basis, e: 10, p: 1, anteil: 0.9, system: 'erp', bestellbezug: 'meiste' });
+  assert.equal(r.schritte.length + r.weitere.length, 1 + r.zusaetze.length);
+  assert.ok([...r.schritte, ...r.weitere].some(z => z.includes('Übergang')));
+});
+
+fall('Übergang-Zusatz: Grenze 79/80 und nur ERP', () => {
+  const erp = (e, p) => bewerte({ ...basis, e, p, anteil: 0.5, system: 'erp' });
+  assert.ok(!erp(3, 4).zusaetze.some(z => z.includes('Übergang')), '3/4: xml2028 = ' + erp(3, 4).xml2028); // 5/7 = 71
+  const r = bewerte({ ...basis, e: 8, p: 2, anteil: 0.5, system: 'erp' }); // 9/10 = 90
+  assert.ok(r.zusaetze.some(z => z.includes('Übergang')));
+  assert.ok(!bewerte({ ...basis, e: 8, p: 2, anteil: 0.5, system: 'programm' }).zusaetze.some(z => z.includes('Übergang')));
+});
+
+fall('ERP nur mit E-Rechnungen: Parser reicht, kein Sprachmodell-Rat', () => {
+  const r = bewerte({ ...basis, e: 50, system: 'erp' });
+  assert.equal(r.hauptweg, 'Parser reicht');
+  assert.equal(r.wegKuerzel, 'erp-parser');
+  assert.ok(!r.zusaetze.some(z => z.includes('Übergang')));
+  assert.equal(r.erklaerung, null);
+});
+
+fall('ERP und klein: kein Widerspruch zum Sprachmodell-Rat', () => {
+  const r = bewerte({ ...basis, e: 10, p: 1, system: 'erp' });
+  assert.ok(r.zusaetze.some(z => z.includes('vorerfassung') || z.includes('Vorerfassung')));
+  assert.ok(!r.zusaetze.some(z => z.includes('kein eigenes Automatisierungsprojekt')));
+});
+
+fall('Ohne Programm: kein Rat, der ein Programm voraussetzt', () => {
+  const r = bewerte({ ...basis, e: 1, p: 1, system: 'keins', bestellbezug: 'meiste' });
+  assert.ok(r.zusaetze[0].includes('Wahl deines Programms'));
+  assert.ok(!r.zusaetze[0].includes('Prüf, ob dein Programm'));
+});
+
+fall('Grenze Dokumenten-KI: 461 vs. 462 PDF pro Woche', () => {
+  const erp = p => bewerte({ ...basis, e: 1, p, system: 'erp' });
+  assert.equal(erp(461).nonXmlMon, 1996);
+  assert.equal(erp(461).wegKuerzel, 'erp-sprachmodell');
+  assert.equal(erp(462).nonXmlMon, 2000);
+  assert.equal(erp(462).wegKuerzel, 'erp-dokumenten-ki');
+});
+
+fall('Nicht-ERP: erklaerung und hinweis sind null', () => {
+  for (const system of ['keins', 'programm', 'datev']) {
+    const r = bewerte({ ...basis, e: 1, p: 1, system });
+    assert.equal(r.erklaerung, null);
+    assert.equal(r.hinweis, null);
+  }
+});
+
+fall('Grenze 1.000.000 und Fehlermeldungen mit Feld', () => {
+  assert.equal(bewerte({ ...basis, p: 1_000_000 }).ok, true);
+  const zuGross = bewerte({ ...basis, p: 1_000_001 });
+  assert.equal(zuGross.ok, false);
+  assert.equal(zuGross.feld, 'p');
+  assert.match(zuGross.fehler, /zu groß/);
+  const komma = bewerte({ ...basis, e: 1, s: 1.5 });
+  assert.equal(komma.feld, 's');
+  assert.match(komma.fehler, /ganze Zahlen/);
+  assert.equal(bewerte({ ...basis, e: 1, system: '' }).feld, 'system');
+  assert.equal(bewerte({ ...basis, e: 1, bestellbezug: '' }).feld, 'bestellbezug');
+});
+
+fall('Umsatz: falsy Werte außer leer sind ungültig', () => {
+  for (const u of [0, false, NaN]) assert.equal(bewerte({ ...basis, e: 1, umsatz: u }).ok, false, String(u));
+  for (const u of ['', null, undefined]) assert.equal(bewerte({ ...basis, e: 1, umsatz: u }).ok, true);
+});
+
+fall('Rundung: Gleitkomma kippt keine .5-Grenze', () => {
+  assert.equal(bewerte({ ...basis, e: 9, p: 11, anteil: 0.9 }).xml2028, 95); // exakt 94,5
+  assert.equal(bewerte({ ...basis, e: 2, p: 1, anteil: 0.5 }).xml2028, 83); // exakt 83,33
 });
 
 fall('Randfall: nur Papier, Grenze klein bei 100', () => {

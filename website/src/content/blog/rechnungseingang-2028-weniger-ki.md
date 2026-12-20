@@ -12,7 +12,7 @@ Am 1. Januar 2027 endet für Firmen mit mehr als 800.000 € Umsatz die Übergan
 Meine These: Für diese Rechnungen brauchst du zum Lesen keine KI, sondern einen Parser. KI bleibt für die Ausnahmen und wandert vom Lesen zum Prüfen. Im [Vergleich der vier Wege vom September](/blog/rechnungseingang-technik-vergleich) war der XML-Parser der Weg, der nichts kostet. Ab 2028 trägt er die Hauptlast.
 
 <figure>
-  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Stapel Rechnungen neben Laptop und Taschenrechner auf einem Schreibtisch" />
+  <img src="https://images.unsplash.com/photo-1649209979970-f01d950cc5ed?auto=format&fit=crop&w=1200&q=80" alt="Taschenrechner, Stift und lose Belege auf einem Holztisch" />
   <figcaption>Wenn das Lesen einfacher wird, rückt das Prüfen nach vorn. (Foto: Unsplash)</figcaption>
 </figure>
 
@@ -22,20 +22,20 @@ Meine These: Für diese Rechnungen brauchst du zum Lesen keine KI, sondern einen
 |---|---|---|
 | Seit 1.1.2025 | Alle Unternehmen | E-Rechnungen empfangen können |
 | Ab 1.1.2027 | Inländische Unternehmen mit mehr als 800.000 € Umsatz im Vorjahr | E-Rechnungen an andere Firmen im Inland ausstellen |
-| Bis 31.12.2027 | Alle anderen | PDF oder Papier bleibt erlaubt, EDI-Verfahren laufen unverändert weiter |
+| Bis 31.12.2027 | Alle anderen | PDF oder Papier bleibt erlaubt |
 | Ab 1.1.2028 | Alle Unternehmen im Inland | E-Rechnungen ausstellen |
 
-Die Schwelle zählt der Gesetzgeber nach dem Umsatz des Vorjahres, für 2027 also nach 2026. Wer genau bei 800.000 € liegt, gehört noch zur Übergangsregel. Quellen: [ZDH](https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/elektronische-rechnung/), [IHK Stuttgart](https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/steuerrecht/steuermeldungen/e-rechnungen-5864496), [IHK Magdeburg](https://www.ihk.de/magdeburg/recht/allgemeine-rechtsauskuenfte-1/steuerrecht/obligatorische-e-rechnungen-ab-2025-6195316).
+Die Schwelle richtet sich nach dem Umsatz des Vorjahres, für 2027 also nach 2026. Liegst du genau bei 800.000 €, gehörst du noch zur Übergangsregel. Rechnungen im EDI-Verfahren bleiben bis Ende 2027 unverändert möglich ([ZDH](https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/elektronische-rechnung/info-veranstaltung-e-rechnung-frankfurt-main)). Quellen: [ZDH](https://www.zdh.de/ueber-uns/fachbereich-steuern-und-finanzen/elektronische-rechnung/), [IHK Stuttgart](https://www.ihk.de/stuttgart/fuer-unternehmen/recht-und-steuern/steuerrecht/steuermeldungen/e-rechnungen-5864496), [IHK Magdeburg](https://www.ihk.de/magdeburg/recht/allgemeine-rechtsauskuenfte-1/steuerrecht/obligatorische-e-rechnungen-ab-2025-6195316).
 
 Der ZDH erwähnt eine Forderung, die Ausstellungspflicht auf den 1.1.2028 zu verschieben. Beschlossen ist das nicht.
 
 ## Was das für das Lesen heißt
 
-Der Anteil an XML steigt. Bei ZUGFeRD steckt das XML im PDF, und nach Auffassung des Bundesfinanzministeriums sind bei Abweichungen die Daten des strukturierten Teils maßgebend. Das lesbare PDF ist dann nur die Darstellung.
+Der Anteil an XML steigt. Bei ZUGFeRD steckt das XML im PDF, und nach Auffassung des Bundesfinanzministeriums sind bei Abweichungen die Daten des strukturierten Teils maßgebend ([BMF-FAQ](https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html)). Das lesbare PDF ist dann nur die Darstellung.
 
 Damit trägt Weg 1 aus dem Septemberartikel künftig die Hauptlast. Ein Parser liest das XML in Millisekunden, die Fehlerquote geht gegen null, die Kosten auch. Ein Sprachmodell auf XML loszulassen kostet Geld und bringt nichts.
 
-> Wer heute ein KI-Projekt für die Rechnungserfassung plant, sollte es als Übergang planen und das Budget in den Abgleich stecken.
+> Planst du heute ein KI-Projekt für die Rechnungserfassung, plan es als Übergang und steck das Budget in den Abgleich.
 
 ## Wo KI bleibt
 
@@ -45,13 +45,13 @@ Nicht jede Rechnung wird eine E-Rechnung. Diese Fälle bleiben:
 
 **Kleinunternehmer.** Ihre Leistungen sind dauerhaft ausgenommen (§ 34a UStDV). Auch wer selbst Kleinunternehmer ist, muss E-Rechnungen aber empfangen können.
 
-**Rechnungen aus dem Ausland.** Die Pflicht gilt für Umsätze zwischen inländischen Unternehmen. Rechnungen aus dem Ausland kommen weiter als PDF, Scan oder Foto.
+**Rechnungen aus dem Ausland.** Die Pflicht gilt für Umsätze zwischen inländischen Unternehmen. Rechnungen aus dem Ausland fallen nicht darunter und kommen oft weiter als PDF, Scan oder Foto.
 
-**Privatpersonen und Sonderfälle.** Rechnungen an Endverbraucher sind ebenso ausgenommen wie steuerfreie Umsätze nach § 4 Nr. 8 bis 29 UStG.
+**Privatpersonen und Sonderfälle.** Bei Rechnungen an Endverbraucher und bei steuerfreien Umsätzen nach § 4 Nr. 8 bis 29 UStG besteht keine Pflicht ([IHK München und Oberbayern](https://www.ihk.de/meo/recht-und-steuern/steuerrecht/umsatzsteuer/e-rechnung-ab-01-01-2025-6277246)).
 
 **Lieferscheine und Fotos.** Sie sind keine Rechnungen, spielen aber beim Abgleich eine Rolle und kommen nie als XML.
 
-**Fehlerhafte E-Rechnungen.** Das XML fehlt, ist unvollständig oder passt nicht zum PDF. Für solche Fälle braucht der Workflow einen Plan B, und der liest das PDF mit einem Sprachmodell.
+**Fehlerhafte E-Rechnungen.** Fehlt das XML oder ist es unlesbar, braucht der Workflow einen Plan B, und der liest das PDF mit einem Sprachmodell. Weicht das XML vom PDF ab, gilt der strukturierte Teil. Das klärst du mit dem Lieferanten.
 
 Für diese Fälle gilt weiter, was im Septemberartikel steht: Beträge nachrechnen, Bankdaten gegen den Lieferantenstamm prüfen.
 
@@ -71,19 +71,19 @@ Wenn das Lesen billig wird, entsteht der Wert beim Prüfen. Dabei helfen ein Spr
 
 Bei den Bankdaten hilft inzwischen auch die Bank: Seit dem 9. Oktober 2025 gleichen Banken bei Euro-Überweisungen den Namen mit der IBAN ab ([Verbraucherzentrale Hamburg](https://www.vzhh.de/themen/finanzen/konto-karte/banken-pruefen-name-iban-bei-ueberweisungen)). Das hilft gegen ausgetauschte IBANs. Es gilt aber nicht für Überweisungen nach Großbritannien und in die Schweiz ([Deutsche Handwerks Zeitung](https://www.deutsche-handwerks-zeitung.de/neue-iban-pruefung-was-sich-fuer-ihre-rechnungen-aendert-368178/)). Die eigene Prüfung gegen den Lieferantenstamm bleibt sinnvoll.
 
-Ein Beispiel aus der Gastronomie: Ein Tool wie RechnungsWächter gleicht Rechnungen mit Lieferscheinen ab und meldet laut Nutzerbewertungen auf OMR Preisänderungen von Lieferanten. Ich kenne es nicht aus eigener Nutzung.
+Ein Beispiel aus der Gastronomie: Ein Tool wie RechnungsWächter gleicht Rechnungen mit Lieferscheinen ab und meldet laut [Nutzerbewertungen auf OMR](https://omr.com/de/reviews/product/rechnungswaechter/all) Preisänderungen von Lieferanten. Ich kenne es nicht aus eigener Nutzung.
 
 ## Für kleine Betriebe
 
 Ein Buchhaltungsprogramm oder DATEV Unternehmen online über die Kanzlei reicht. Beide empfangen E-Rechnungen und lesen das XML direkt. Für PDFs gibt es eine Belegerkennung, deren Qualität je nach Anbieter schwankt. Ein eigenes KI-Projekt brauchst du nicht.
 
-Bei rund 100 Rechnungen im Monat lohnt sich kein eigener Workflow. Prüf stattdessen, ob dein Programm Rechnungen mit Bestellungen abgleichen kann, falls bei dir viele Rechnungen eine Bestellung haben. Das bringt mehr als bessere Erkennung.
+Unter etwa 100 Rechnungen im Monat lohnt sich kein eigener Workflow. Das ist meine Einschätzung, keine Studie. Prüf stattdessen, ob dein Programm Rechnungen mit Bestellungen abgleichen kann, falls bei dir viele Rechnungen eine Bestellung haben. Das bringt mehr als bessere Erkennung.
 
 ## Für Mittelständler mit ERP
 
 Die Reihenfolge aus dem Septemberartikel bleibt: erst Parser, dann Dokumenten-KI bei Tausenden Standard-PDFs im Monat, dann Sprachmodell für Sonderfälle. Die Gewichte verschieben sich aber. Plan das Sprachmodell als Übergang und steck das Budget in Parser, Toleranzen und Abgleich.
 
-Wer Business Central nutzt: Microsoft bietet einen Agenten für Eingangsrechnungen an. Ob er im Rechnungseingang Deutsch voll unterstützt, ist laut [cloudmagazin](https://www.cloudmagazin.com/2026/12/03/angebote-schneller-schreiben-ki-agent-in-business-central/) offen.
+Nutzt du Business Central: Microsoft bietet einen Agenten für Eingangsrechnungen an. Ob er im Rechnungseingang Deutsch voll unterstützt, ist laut [cloudmagazin](https://www.cloudmagazin.com/2026/12/03/angebote-schneller-schreiben-ki-agent-in-business-central/) offen.
 
 ## Dein nächster Schritt
 
